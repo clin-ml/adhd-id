@@ -1,0 +1,304 @@
+{
+  "shap_meta": {
+    "n_eval": 355,
+    "n_bg": 200,
+    "n_perms": 200,
+    "expected_prob": 0.243
+  },
+  "shap_global": [
+    {
+      "feature": "conners_p_hyper_idx",
+      "label": "Conners-P Hyperactivity Index",
+      "label_zh": "Conners 家长版多动指数",
+      "mean_abs_shap": 0.0421,
+      "direction": "inverse"
+    },
+    {
+      "feature": "srs_cognition",
+      "label": "SRS Social Cognition",
+      "label_zh": "SRS 社会认知",
+      "mean_abs_shap": 0.0387,
+      "direction": "positive"
+    },
+    {
+      "feature": "snap_t_inatt",
+      "label": "SNAP-IV-T Inattention",
+      "label_zh": "SNAP-IV 教师版注意缺陷",
+      "mean_abs_shap": 0.0339,
+      "direction": "positive"
+    },
+    {
+      "feature": "brief_org_mat",
+      "label": "BRIEF Org. of Materials",
+      "label_zh": "BRIEF 物品整理",
+      "mean_abs_shap": 0.0331,
+      "direction": "inverse"
+    },
+    {
+      "feature": "conners_t_hyper",
+      "label": "Conners-T Hyperactivity",
+      "label_zh": "Conners 教师版多动",
+      "mean_abs_shap": 0.0306,
+      "direction": "inverse"
+    },
+    {
+      "feature": "srs_communication",
+      "label": "SRS Social Communication",
+      "label_zh": "SRS 社会沟通",
+      "mean_abs_shap": 0.0292,
+      "direction": "positive"
+    },
+    {
+      "feature": "apsd_impulsivity",
+      "label": "APSD Impulsivity",
+      "label_zh": "APSD 冲动性",
+      "mean_abs_shap": 0.0288,
+      "direction": "inverse"
+    },
+    {
+      "feature": "conners_t_inatt_passive",
+      "label": "Conners-T Inatt.-Passivity",
+      "label_zh": "Conners 教师版注意不集中-被动",
+      "mean_abs_shap": 0.0287,
+      "direction": "positive"
+    },
+    {
+      "feature": "conners_p_learning",
+      "label": "Conners-P Learning Problems",
+      "label_zh": "Conners 家长版学习问题",
+      "mean_abs_shap": 0.0274,
+      "direction": "positive"
+    },
+    {
+      "feature": "psi_dysfunct_inter",
+      "label": "PSI Dysfunctional Interaction",
+      "label_zh": "PSI 亲子互动失调",
+      "mean_abs_shap": 0.0232,
+      "direction": "positive"
+    },
+    {
+      "feature": "srs_awareness",
+      "label": "SRS Social Awareness",
+      "label_zh": "SRS 社会觉察",
+      "mean_abs_shap": 0.0223,
+      "direction": "inverse"
+    },
+    {
+      "feature": "weiss_school",
+      "label": "WFIRS-P Learning & School",
+      "label_zh": "WFIRS-P 学习与学校功能",
+      "mean_abs_shap": 0.0183,
+      "direction": "positive"
+    },
+    {
+      "feature": "qcd_evening",
+      "label": "QCD Evening",
+      "label_zh": "QCD 晚间日常功能",
+      "mean_abs_shap": 0.018,
+      "direction": "inverse"
+    },
+    {
+      "feature": "sdq_peer",
+      "label": "SDQ Peer Problems",
+      "label_zh": "SDQ 同伴关系问题",
+      "mean_abs_shap": 0.0151,
+      "direction": "positive"
+    }
+  ],
+  "bootstrap_stability": [
+    {
+      "feature": "brief_org_mat",
+      "label": "BRIEF Org. of Materials",
+      "freq_pct": 100.0,
+      "locked": true
+    },
+    {
+      "feature": "psi_dysfunct_inter",
+      "label": "PSI Dysfunctional Interaction",
+      "freq_pct": 100.0,
+      "locked": true
+    },
+    {
+      "feature": "snap_t_inatt",
+      "label": "SNAP-IV-T Inattention",
+      "freq_pct": 100.0,
+      "locked": true
+    },
+    {
+      "feature": "srs_cognition",
+      "label": "SRS Social Cognition",
+      "freq_pct": 100.0,
+      "locked": true
+    },
+    {
+      "feature": "apsd_impulsivity",
+      "label": "APSD Impulsivity",
+      "freq_pct": 99.6,
+      "locked": true
+    },
+    {
+      "feature": "conners_t_inatt_passive",
+      "label": "Conners-T Inatt.-Passivity",
+      "freq_pct": 99.4,
+      "locked": true
+    },
+    {
+      "feature": "weiss_school",
+      "label": "WFIRS-P Learning & School",
+      "freq_pct": 98.8,
+      "locked": true
+    },
+    {
+      "feature": "srs_communication",
+      "label": "SRS Social Communication",
+      "freq_pct": 91.8,
+      "locked": true
+    },
+    {
+      "feature": "qcd_evening",
+      "label": "QCD Evening",
+      "freq_pct": 91.4,
+      "locked": true
+    },
+    {
+      "feature": "srs_awareness",
+      "label": "SRS Social Awareness",
+      "freq_pct": 89.2,
+      "locked": true
+    },
+    {
+      "feature": "conners_p_hyper_idx",
+      "label": "Conners-P Hyperactivity Index",
+      "freq_pct": 88.8,
+      "locked": true
+    },
+    {
+      "feature": "conners_p_learning",
+      "label": "Conners-P Learning Problems",
+      "freq_pct": 88.8,
+      "locked": true
+    },
+    {
+      "feature": "sdq_peer",
+      "label": "SDQ Peer Problems",
+      "freq_pct": 85.6,
+      "locked": true
+    },
+    {
+      "feature": "conners_t_hyper",
+      "label": "Conners-T Hyperactivity",
+      "freq_pct": 83.8,
+      "locked": true
+    },
+    {
+      "feature": "srs_motivation",
+      "label": "SRS Social Motivation",
+      "freq_pct": 79.2,
+      "locked": false
+    },
+    {
+      "feature": "qcd_morning",
+      "label": "QCD Early Morning",
+      "freq_pct": 78.6,
+      "locked": false
+    },
+    {
+      "feature": "weiss_self_concept",
+      "label": "WFIRS-P Self-Concept",
+      "freq_pct": 78.0,
+      "locked": false
+    },
+    {
+      "feature": "sdq_emotional",
+      "label": "SDQ Emotional Symptoms",
+      "freq_pct": 77.2,
+      "locked": false
+    },
+    {
+      "feature": "snap_t_hyper",
+      "label": "SNAP-IV-T Hyperactivity",
+      "freq_pct": 73.8,
+      "locked": false
+    },
+    {
+      "feature": "sdq_conduct",
+      "label": "SDQ Conduct Problems",
+      "freq_pct": 72.4,
+      "locked": false
+    },
+    {
+      "feature": "qcd_school",
+      "label": "QCD School",
+      "freq_pct": 67.4,
+      "locked": false
+    },
+    {
+      "feature": "weiss_risky",
+      "label": "WFIRS-P Risky Activities",
+      "freq_pct": 66.0,
+      "locked": false
+    }
+  ],
+  "k_sensitivity": [
+    {
+      "k": 6,
+      "dev_auc": 0.7028,
+      "cv5_auc": 0.6997,
+      "val_auc": 0.7187
+    },
+    {
+      "k": 8,
+      "dev_auc": 0.7063,
+      "cv5_auc": 0.702,
+      "val_auc": 0.7241
+    },
+    {
+      "k": 10,
+      "dev_auc": 0.7115,
+      "cv5_auc": 0.7055,
+      "val_auc": 0.7363
+    },
+    {
+      "k": 12,
+      "dev_auc": 0.7256,
+      "cv5_auc": 0.7183,
+      "val_auc": 0.7531
+    },
+    {
+      "k": 14,
+      "dev_auc": 0.7311,
+      "cv5_auc": 0.7223,
+      "val_auc": 0.7622
+    },
+    {
+      "k": 15,
+      "dev_auc": 0.7316,
+      "cv5_auc": 0.7206,
+      "val_auc": 0.7617
+    },
+    {
+      "k": 16,
+      "dev_auc": 0.7336,
+      "cv5_auc": 0.7223,
+      "val_auc": 0.7657
+    },
+    {
+      "k": 18,
+      "dev_auc": 0.7374,
+      "cv5_auc": 0.7253,
+      "val_auc": 0.7783
+    },
+    {
+      "k": 20,
+      "dev_auc": 0.7392,
+      "cv5_auc": 0.7251,
+      "val_auc": 0.7752
+    },
+    {
+      "k": 25,
+      "dev_auc": 0.7444,
+      "cv5_auc": 0.7287,
+      "val_auc": 0.7727
+    }
+  ]
+}

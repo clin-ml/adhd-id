@@ -1,0 +1,50 @@
+{
+  "total": 5,
+  "figures": [
+    {
+      "id": "fig1",
+      "num": "Fig. 1",
+      "file": "Figure_1_Study_Design.png",
+      "title_en": "Study Design, Cohort Derivation & Prevalence Trajectory",
+      "title_zh": "研究设计、队列筛选与半年共病记录率演变",
+      "caption_en": "Of 7,044 children with confirmed ADHD, 3,564 met age/assessment/date criteria and 3,422 complete cases formed the primary cohort (development 2021–2024, n = 3,067; temporal validation 2025, n = 355), alongside the 2020–2023 venous whole-blood trace-element cohort (N = 1,165).",
+      "caption_zh": "从 7,044 名确诊 ADHD 儿童中纳入 3,422 例完整评估学龄患儿（2021–2024 开发集 n = 3,067；2025 时间验证集 n = 355），并呈现 2020–2023 静脉全血微量元素分析队列（N = 1,165）及半年共病演变趋势。"
+    },
+    {
+      "id": "fig2",
+      "num": "Fig. 2",
+      "file": "Figure_2_Model_Performance.png",
+      "title_en": "Discrimination, Probability Separation & Cutoff Accuracy",
+      "title_zh": "锁定 CL-LR14 判别力、风险分离度与截断值分类表现",
+      "caption_en": "CL-LR14 achieved AUC 0.762 (95% CI 0.710–0.815) and AUPRC 0.667 in 2025 validation, outperforming CoreADHD-4 (0.636; P < 0.001) and capturing 14 more cases with 22 fewer false positives at locked cutoffs.",
+      "caption_zh": "CL-LR14 在 2025 时间验证中达到 AUC 0.762（95% CI 0.710–0.815）与 AUPRC 0.667，显著优于 CoreADHD-4（0.636，P < 0.001），在锁定截断值下净增 14 例真阳性并减少 22 例假阳性。"
+    },
+    {
+      "id": "fig3",
+      "num": "Fig. 3",
+      "file": "Figure_3_ML_Benchmark_SHAP.png",
+      "title_en": "86-Pipeline ML Comparison & Exact Probability-Scale SHAP",
+      "title_zh": "86 条机器学习管线比较与精确概率空间 SHAP 归因",
+      "caption_en": "Descriptive comparison across 86 pipelines (plsRglm+Top35 peaked at 0.777; at 14 predictors, plsRglm+Boot14 = 0.7626 vs CL-LR14 = 0.7622) and exact probability-scale SHAP values (background 0.243 to exact case prediction 0.633).",
+      "caption_zh": "86 条管线描述性比较（14 变量下 plsRglm+Boot14 为 0.7626、CL-LR14 为 0.7622，不宣称严格 Pareto 最优）及固定 200 人背景精确概率空间 SHAP 归因（个案预测精确收敛至 0.633）。"
+    },
+    {
+      "id": "fig4",
+      "num": "Fig. 4",
+      "file": "Figure_4_Clinical_Utility_Stratification.png",
+      "title_en": "Decision Curve Analysis, Locked Tertiles & Reclassification",
+      "title_zh": "临床决策曲线、锁定三分位分层与重分类改善",
+      "caption_en": "Estimated net benefit across thresholds (CL-LR14 exceeded assess-all and CoreADHD-4 at 0.25–0.45), monotonic 4.2-fold risk gradient across four-decimal development cutoffs (<0.1416, 0.1416–0.2625, ≥0.2625), and cNRI/IDI gains.",
+      "caption_zh": "2025 验证队列临床净获益分析（在 0.25–0.45 五个阈值点持续高于全员评估与 CoreADHD-4）、按开发集四位小数界值（<0.1416、0.1416–0.2625、≥0.2625）呈 4.2 倍单调共病梯度，以及 cNRI/IDI 改善。"
+    },
+    {
+      "id": "fig5",
+      "num": "Fig. 5",
+      "file": "Figure_5_Biomarkers_RCS_Mediation.png",
+      "title_en": "Venous Whole-Blood Trace Elements, RCS, Refitted AUC & Exploratory Mediation",
+      "title_zh": "静脉全血微量元素关联、RCS 曲线、重拟合增量与探索性中介",
+      "caption_en": "Adjusted associations of venous whole-blood Pb (μg/L), Pb/Zn (μg/mg), and Pb/Fe (μg/mg) in N = 1,165, four-knot RCS splines, zero refitted incremental AUC gain, and exploratory mediation (nominal P = 0.037, BH-FDR q = 0.693).",
+      "caption_zh": "2020–2023 静脉全血 Pb（μg/L）、Pb/Zn（μg/mg）及 Pb/Fe（μg/mg）多因素关联与四节点 RCS 曲线、子队列重拟合零增量 AUC 增益，以及 21 路径探索性中介（名义 P = 0.037，BH-FDR q = 0.693）。"
+    }
+  ]
+}

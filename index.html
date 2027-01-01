@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>ADHD + ID/LD Risk Stratification Portal — Study Overview</title>
+  <link rel="stylesheet" href="./static/style.css?v=20261231">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="./" class="site-title">
+        <span class="title-icon" aria-hidden="true">ID</span>
+        <span data-i18n="brand">ADHD–ID/LD Risk Portal</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="./" class="active" data-i18n="nav_home">Overview</a></li>
+          <li><a href="./eval/" data-i18n="nav_eval">Evaluation Workbench</a></li>
+          <li><a href="./predict/" data-i18n="nav_predict">Risk Calculator</a></li>
+          <li>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button type="button" data-lang="en" class="active">EN</button>
+              <button type="button" data-lang="zh">中文</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-banner">
+        <div class="hero-inner">
+          <div style="flex: 1 1 600px; min-width: 0; max-width: 100%;">
+            <div class="hero-badges">
+              <span class="hero-pill" data-i18n="pill_cohort">Real-World Cohort · N = 3,422</span>
+              <span class="hero-pill" data-i18n="pill_model">Primary Model: CL-LR14 Firth Logistic</span>
+              <span class="hero-pill" data-i18n="pill_val">2025 Temporal Validation · n = 355</span>
+              <span class="hero-pill" data-i18n="pill_privacy">100% Client-Side · Zero Data Upload</span>
+            </div>
+            <h1 data-i18n="hero_title">Risk stratification for recorded intellectual developmental delay/disability or specific learning disorder in school-age children with ADHD: development and temporal validation in a single-center retrospective cohort, with exploratory blood lead analyses</h1>
+            <p data-i18n="hero_sub">An explicit 14-variable multi-informant prediction model (CL-LR14) combining routine parent and teacher scales to prioritize scarce standardized cognitive testing, alongside exploratory venous whole-blood lead and trace-element evaluations.</p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="./predict/" class="btn-hero-light" data-i18n="cta_calc">Open Risk Calculator →</a>
+            <a href="./eval/" class="btn-hero-ghost" data-i18n="cta_eval">Explore 10-Tab Evaluation</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wb-cards" aria-label="Key Study Metrics">
+        <div class="wb-card">
+          <div class="num">3,422</div>
+          <div class="label" data-i18n="kpi_n">Primary Cohort (819 GrpID | GrpLD, 23.9%)</div>
+        </div>
+        <div class="wb-card ok">
+          <div class="num">0.762</div>
+          <div class="label" data-i18n="kpi_auc">2025 Validation AUROC (0.710–0.815)</div>
+        </div>
+        <div class="wb-card ok">
+          <div class="num">0.751</div>
+          <div class="label" data-i18n="kpi_id">Definite GrpID Subtype AUROC (n = 337)</div>
+        </div>
+        <div class="wb-card">
+          <div class="num">0.667</div>
+          <div class="label" data-i18n="kpi_ap">Validation AUPRC / AP (vs 0.344 prev.)</div>
+        </div>
+        <div class="wb-card">
+          <div class="num">14.3% → 59.6%</div>
+          <div class="label" data-i18n="kpi_tert">4.2× Tertile Gradient (P = 2.34 × 10⁻¹²)</div>
+        </div>
+        <div class="wb-card">
+          <div class="num">1.24–1.25</div>
+          <div class="label" data-i18n="kpi_pb">Venous Pb &amp; Ratios aOR/SD (N = 1,165)</div>
+        </div>
+      </section>
+
+      <div class="content-layout">
+        <aside class="toc-sidebar" id="toc-sidebar">
+          <div class="toc-header" id="toc-toggle">
+            <span data-i18n="toc_title">On This Page</span>
+            <span id="toc-arrow">▾</span>
+          </div>
+          <div class="toc-body">
+            <ul>
+              <li><a href="#sec-design" data-i18n="toc_design">1. Study Design &amp; Split</a></li>
+              <li><a href="#sec-architecture" data-i18n="toc_arch">2. Six-Domain CL-LR14 Architecture</a></li>
+              <li><a href="#sec-performance" data-i18n="toc_perf">3. Validation &amp; 86-ML Benchmark</a></li>
+              <li><a href="#sec-biomarkers" data-i18n="toc_bio">4. Venous Blood Lead &amp; Mediation</a></li>
+              <li><a href="#sec-figures" data-i18n="toc_figs">5. Main Figures (Fig. 1–5)</a></li>
+              <li><a href="#sec-governance" data-i18n="toc_gov">6. Calibration, Privacy &amp; Contact</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="content-article">
+          <h2 id="sec-design" data-i18n="h_design">1. Study Design, Chronological Validation &amp; Diagnostic Composition</h2>
+          <p data-i18n-html="p_design_1">From <strong>34,706</strong> pediatric outpatient records at Kunming Children's Hospital (2019–2026), <strong>7,044</strong> children had confirmed ADHD (1,158 GrpID; 1,426 GrpID or GrpLD). Restricting to school-age referrals (≥6 years) initiating the routine 11-scale parent-and-teacher battery yielded 3,564 children; excluding 142 (4.0%) with partial missingness left <strong>3,422</strong> complete-case children (0.0% analytical missingness; median age <strong>8.1 years</strong> [IQR 7.2–9.4]; <strong>82.6%</strong> boys).</p>
+          <ul>
+            <li data-i18n-html="li_dev"><strong>Development Cohort (July 2021 – December 2024):</strong> <em>n</em> = 3,067 children, 697 recorded GrpID | GrpLD events (<strong>22.7%</strong>; 589 GrpID, 161 GrpLD). Used exclusively for 10-fold LASSO (<em>λ</em><sub>1se</sub> = 0.00896), 500× Bootstrap-LASSO stability locking (≥80%, <em>k</em> = 14), Firth regression, and locking Youden (<code>0.2328</code>) and tertile thresholds (<code>0.1416</code> / <code>0.2625</code>).</li>
+            <li data-i18n-html="li_val"><strong>2025 Temporal Validation Cohort (January – March 2025):</strong> <em>n</em> = 355 children, 122 recorded events (<strong>34.4%</strong>), comprising <strong>104 definite non-provisional GrpID</strong> (100.0% definite) and 24 GrpLD (including 6 dual-positive children: 98 pure GrpID, 18 pure GrpLD, 6 both).</li>
+            <li data-i18n-html="li_sens"><strong>Key Sensitivity Checks:</strong> Alternative mid-year split (2024H2–2025H1; <em>n</em> = 1,154, 325 events; AUROC <strong>0.715</strong> vs 0.590 for CoreADHD-4, <em>P</em> &lt; 0.001), diagnostic-timing restriction (<em>n</em> = 347; AUROC <strong>0.752</strong>), and refitting after excluding 89 provisional-only development GrpID records (validation AUROC <strong>0.762</strong>).</li>
+          </ul>
+
+          <h2 id="sec-architecture" data-i18n="h_arch">2. Six-Domain Multi-Informant Architecture (CL-LR14)</h2>
+          <p data-i18n-html="p_arch">Following Riley's sample-size criteria (1,038–1,206 required for 14 final parameters vs 3,930–4,566 for all 53 candidates; final <code>EPP = 49.8</code>, VIF 1.30–2.72), 500× Bootstrap-LASSO locked <strong>14 predictors</strong> (83.8%–100.0% selection frequency) capturing a conditional contrast between social-cognitive/inattentive/academic deficits (positive) and overt externalizing hyperactivity (inverse):</p>
+          <div class="feature-cards">
+            <div class="feature-card">
+              <h4 data-i18n="dom_srs_t">Social Cognition (SRS · 3)</h4>
+              <p data-i18n="dom_srs_d">Social Cognition (+0.0724, top positive standardized β +0.317, 100% bootstrap), Social Communication (+0.0274), and Social Awareness (−0.0707 conditional contrast).</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_t_t">Teacher Ratings (School · 3)</h4>
+              <p data-i18n="dom_t_d">SNAP-IV-T Inattention (+0.0460, 100% bootstrap) and Conners-T Inattention–Passivity (+0.3278) identify classroom cognitive load versus Conners-T Hyperactivity (−0.3178).</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_acad_t">Academic &amp; Routine (3)</h4>
+              <p data-i18n="dom_acad_d">WFIRS-P Learning &amp; School (+0.3255), Conners-P Learning Problems (+0.0974), and QCD Evening functioning (−0.0519; higher score = better daily adaptation).</p>
+            </div>
+            <div class="feature-card">
+              <h4 data-i18n="dom_other_t">Executive, Peer, Stress &amp; Core Contrast (5)</h4>
+              <p data-i18n="dom_other_d">PSI Dysfunctional Interaction (+0.0255, 100%), SDQ Peer Problems (+0.0637), BRIEF Org. of Materials (−0.0875, 100%), APSD Impulsivity (−0.1190), and Conners-P Hyperactivity Index (−0.0615, top |SHAP| contrast).</p>
+            </div>
+          </div>
+
+          <h2 id="sec-performance" data-i18n="h_perf">3. Temporal Validation &amp; 86-Pipeline ML Benchmark</h2>
+          <p data-i18n-html="p_perf">In 2025 validation (<em>n</em> = 355), locked <code>CL-LR14</code> achieved AUROC <strong>0.762</strong> (95% CI 0.710–0.815; AUPRC <strong>0.667</strong>), outperforming <code>CoreADHD-4</code> (0.636; ΔAUC +0.127, <em>P</em> = 0.00023) and univariate Conners-P Learning (0.605; <em>P</em> = 0.00010), numerically exceeding 500-tree <code>RF-53</code> (0.727; <em>P</em> = 0.081), and matching full-feature <code>Ridge-53</code> (0.773; <em>P</em> = 0.342) with 73.6% fewer inputs. Without retraining, locked <code>CL-LR14</code> preserved AUROC <strong>0.751</strong> for definite GrpID (vs non-ID/LD, <em>P</em> = 0.001), <strong>0.750</strong> for pure GrpID, and <strong>0.826</strong> for pure GrpLD.</p>
+          <p data-i18n-html="p_bench">Across <strong>86 multi-complexity ML pipelines</strong> (four algorithmic families, <em>k</em> = 6–53), all top 36 pipelines were linear/regularized models (peaking at 0.777 for <code>plsRglm+Top35</code>), whereas nonlinear tree and kernel pipelines showed large apparent-to-validation declines (<code>RF-53</code> 0.999 → 0.727, Δ = −0.272; SVM-RBF up to −0.29). At the locked Youden cutoff (<code>0.2328</code>), <code>CL-LR14</code> achieved 64.8% sensitivity, 75.1% specificity, and 80.3% NPV, detecting 14 additional true positives with 22 fewer false positives than <code>CoreADHD-4</code> and improving reclassification (cNRI +0.631, IDI +0.1163; both <em>P</em> = 0.001).</p>
+
+          <h2 id="sec-biomarkers" data-i18n="h_bio">4. Venous Whole-Blood Lead, Incremental Testing &amp; Exploratory Mediation</h2>
+          <ul>
+            <li data-i18n-html="li_pb_assoc"><strong>Adjusted Associations (2020–2023 Uniform Period, <em>N</em> = 1,165; 175 Events):</strong> Venous whole-blood Pb (median <strong>30.9 μg/L</strong> [3.09 μg/dL]; 1 SD = 12.36 μg/L) yielded aOR <strong>1.24</strong>/SD (95% CI 1.07–1.45, <em>P</em> = 0.005); Pb/Zn (μg/mg) yielded aOR <strong>1.24</strong>/SD (Q4 vs Q1 <strong>2.07</strong>, <em>P</em> = 0.003); Pb/Fe (μg/mg) yielded aOR <strong>1.25</strong>/SD (Q4 vs Q1 <strong>1.66</strong>, <em>P</em> = 0.036). Harrell four-knot RCS confirmed positive overall associations (<em>P</em><sub>overall</sub> ≤ 0.040) without evidence of nonlinearity (<em>P</em><sub>nonlin</sub> ≥ 0.333).</li>
+            <li data-i18n-html="li_pb_inc"><strong>Within-Subcohort Refitted Incremental Discrimination:</strong> Neither trace elements (<em>n</em> = 546 → 294 holdout; standalone AUC 0.552; ΔAUC −0.019 to −0.007, <em>P</em> ≥ 0.373) nor 20 biochemistry/CBC markers (<em>n</em> = 1,686 5-fold CV; standalone 0.539; ΔAUC −0.003, <em>P</em> = 0.740) improved AUC over matched refitted <code>CL-LR14</code>.</li>
+            <li data-i18n-html="li_pb_med"><strong>Exploratory Cross-Sectional Mediation (<em>n</em> = 840, 21 Pathways):</strong> Only Pb/Zn via SRS Social Cognition reached uncorrected nominal significance (+0.0294 [95% CI +0.0008 to +0.0614], nominal <em>P</em> = 0.037, PM 12.4%), failing 21-path BH-FDR correction (<em>q</em> ≥ 0.693; strictly hypothesis-generating).</li>
+          </ul>
+
+          <h2 id="sec-figures" data-i18n="h_figs">5. Main Manuscript Figures (Fig. 1–5)</h2>
+          <p data-i18n-html="p_figs">Click any thumbnail below to inspect the high-resolution figure in fullscreen, or open <a href="./eval/?tab=figures"><strong>Evaluation Workbench → Main Figures (5)</strong></a> alongside interactive charts.</p>
+          <div class="fig-grid" id="home-fig-grid"></div>
+
+          <h2 id="sec-governance" data-i18n="h_gov">6. Calibration Governance, Privacy &amp; Navigation</h2>
+          <p data-i18n-html="p_gov_1">Because rising 2025 comorbidity recording (22.7% → 34.4%) coincided with systematic absolute-risk underestimation (slope 1.25; CITL +0.72; O/E 1.57; raw Brier 0.200 vs within-cohort intercept-recalibrated 0.181), multicenter external validation and local recalibration are needed before standalone clinical deployment.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 18px;">
+            <a href="./eval/" class="btn btn-primary" data-i18n="btn_go_eval">Open 10-Tab Evaluation Workbench</a>
+            <a href="./predict/" class="btn btn-secondary" data-i18n="btn_go_pred">Open Online Risk Calculator</a>
+          </div>
+          <div class="kd-ref-card" data-i18n-html="ref_card">
+            <strong>Institutional Attribution &amp; Privacy Statement:</strong> Departments of Child Psychiatry and Child Health Care, Kunming Children's Hospital, Yunnan, China. This companion portal runs 100% locally in your browser using locked regression weights and aggregated statistics; zero patient records are stored or transmitted. Contact: <a href="mailto:chenjiyu1994@hotmail.com">chenjiyu1994@hotmail.com</a>.
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div data-i18n="footer_main">School-Age ADHD Comorbid ID/LD Risk Stratification Portal · Kunming Children's Hospital</div>
+    <div class="footer-meta" data-i18n="footer_sub">For medical clinical research only · Contact: chenjiyu1994@hotmail.com</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lb-title" style="font-weight:600;"></span>
+        <button type="button" class="lightbox-close" id="lb-close">✕ Close</button>
+      </div>
+      <img id="lb-img" src="" alt="">
+      <div id="lb-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        brand: "ADHD–ID/LD Risk Portal",
+        nav_home: "Overview", nav_eval: "Evaluation Workbench", nav_predict: "Risk Calculator",
+        pill_cohort: "Real-World Cohort · N = 3,422", pill_model: "Primary Model: CL-LR14 Firth Logistic",
+        pill_val: "2025 Temporal Validation · n = 355", pill_privacy: "100% Client-Side · Zero Data Upload",
+        hero_title: "Risk stratification for recorded intellectual developmental delay/disability or specific learning disorder in school-age children with ADHD: development and temporal validation in a single-center retrospective cohort, with exploratory blood lead analyses",
+        hero_sub: "An explicit 14-variable multi-informant prediction model (CL-LR14) combining routine parent and teacher scales to prioritize scarce standardized cognitive testing, alongside exploratory venous whole-blood lead and trace-element evaluations.",
+        cta_calc: "Open Risk Calculator →", cta_eval: "Explore 10-Tab Evaluation",
+        kpi_n: "Primary Cohort (819 GrpID | GrpLD, 23.9%)", kpi_auc: "2025 Validation AUROC (0.710–0.815)",
+        kpi_id: "Definite GrpID Subtype AUROC (n = 337)", kpi_ap: "Validation AUPRC / AP (vs 0.344 prev.)",
+        kpi_tert: "4.2× Tertile Gradient (P = 2.34 × 10⁻¹²)", kpi_pb: "Venous Pb & Ratios aOR/SD (N = 1,165)",
+        toc_title: "On This Page", toc_design: "1. Study Design & Split", toc_arch: "2. Six-Domain CL-LR14 Architecture",
+        toc_perf: "3. Validation & 86-ML Benchmark", toc_bio: "4. Venous Blood Lead & Mediation",
+        toc_figs: "5. Main Figures (Fig. 1–5)", toc_gov: "6. Calibration, Privacy & Contact",
+        h_design: "1. Study Design, Chronological Validation & Diagnostic Composition",
+        p_design_1: "From <strong>34,706</strong> pediatric outpatient records at Kunming Children's Hospital (2019–2026), <strong>7,044</strong> children had confirmed ADHD (1,158 GrpID; 1,426 GrpID or GrpLD). Restricting to school-age referrals (≥6 years) initiating the routine 11-scale parent-and-teacher battery yielded 3,564 children; excluding 142 (4.0%) with partial missingness left <strong>3,422</strong> complete-case children (0.0% analytical missingness; median age <strong>8.1 years</strong> [IQR 7.2–9.4]; <strong>82.6%</strong> boys).",
+        li_dev: "<strong>Development Cohort (July 2021 – December 2024):</strong> <em>n</em> = 3,067 children, 697 recorded GrpID | GrpLD events (<strong>22.7%</strong>; 589 GrpID, 161 GrpLD). Used exclusively for 10-fold LASSO (<em>λ</em><sub>1se</sub> = 0.00896), 500× Bootstrap-LASSO stability locking (≥80%, <em>k</em> = 14), Firth regression, and locking Youden (<code>0.2328</code>) and tertile thresholds (<code>0.1416</code> / <code>0.2625</code>).",
+        li_val: "<strong>2025 Temporal Validation Cohort (January – March 2025):</strong> <em>n</em> = 355 children, 122 recorded events (<strong>34.4%</strong>), comprising <strong>104 definite non-provisional GrpID</strong> (100.0% definite) and 24 GrpLD (including 6 dual-positive children: 98 pure GrpID, 18 pure GrpLD, 6 both).",
+        li_sens: "<strong>Key Sensitivity Checks:</strong> Alternative mid-year split (2024H2–2025H1; <em>n</em> = 1,154, 325 events; AUROC <strong>0.715</strong> vs 0.590 for CoreADHD-4, <em>P</em> &lt; 0.001), diagnostic-timing restriction (<em>n</em> = 347; AUROC <strong>0.752</strong>), and refitting after excluding 89 provisional-only development GrpID records (validation AUROC <strong>0.762</strong>).",
+        h_arch: "2. Six-Domain Multi-Informant Architecture (CL-LR14)",
+        p_arch: "Following Riley's sample-size criteria (1,038–1,206 required for 14 final parameters vs 3,930–4,566 for all 53 candidates; final <code>EPP = 49.8</code>, VIF 1.30–2.72), 500× Bootstrap-LASSO locked <strong>14 predictors</strong> (83.8%–100.0% selection frequency) capturing a conditional contrast between social-cognitive/inattentive/academic deficits (positive) and overt externalizing hyperactivity (inverse):",
+        dom_srs_t: "Social Cognition (SRS · 3)", dom_srs_d: "Social Cognition (+0.0724, top positive standardized β +0.317, 100% bootstrap), Social Communication (+0.0274), and Social Awareness (−0.0707 conditional contrast).",
+        dom_t_t: "Teacher Ratings (School · 3)", dom_t_d: "SNAP-IV-T Inattention (+0.0460, 100% bootstrap) and Conners-T Inattention–Passivity (+0.3278) identify classroom cognitive load versus Conners-T Hyperactivity (−0.3178).",
+        dom_acad_t: "Academic & Routine (3)", dom_acad_d: "WFIRS-P Learning & School (+0.3255), Conners-P Learning Problems (+0.0974), and QCD Evening functioning (−0.0519; higher score = better daily adaptation).",
+        dom_other_t: "Executive, Peer, Stress & Core Contrast (5)", dom_other_d: "PSI Dysfunctional Interaction (+0.0255, 100%), SDQ Peer Problems (+0.0637), BRIEF Org. of Materials (−0.0875, 100%), APSD Impulsivity (−0.1190), and Conners-P Hyperactivity Index (−0.0615, top |SHAP| contrast).",
+        h_perf: "3. Temporal Validation & 86-Pipeline ML Benchmark",
+        p_perf: "In 2025 validation (<em>n</em> = 355), locked <code>CL-LR14</code> achieved AUROC <strong>0.762</strong> (95% CI 0.710–0.815; AUPRC <strong>0.667</strong>), outperforming <code>CoreADHD-4</code> (0.636; ΔAUC +0.127, <em>P</em> = 0.00023) and univariate Conners-P Learning (0.605; <em>P</em> = 0.00010), numerically exceeding 500-tree <code>RF-53</code> (0.727; <em>P</em> = 0.081), and matching full-feature <code>Ridge-53</code> (0.773; <em>P</em> = 0.342) with 73.6% fewer inputs. Without retraining, locked <code>CL-LR14</code> preserved AUROC <strong>0.751</strong> for definite GrpID (vs non-ID/LD, <em>P</em> = 0.001), <strong>0.750</strong> for pure GrpID, and <strong>0.826</strong> for pure GrpLD.",
+        p_bench: "Across <strong>86 multi-complexity ML pipelines</strong> (four algorithmic families, <em>k</em> = 6–53), all top 36 pipelines were linear/regularized models (peaking at 0.777 for <code>plsRglm+Top35</code>), whereas nonlinear tree and kernel pipelines showed large apparent-to-validation declines (<code>RF-53</code> 0.999 → 0.727, Δ = −0.272; SVM-RBF up to −0.29). At the locked Youden cutoff (<code>0.2328</code>), <code>CL-LR14</code> achieved 64.8% sensitivity, 75.1% specificity, and 80.3% NPV, detecting 14 additional true positives with 22 fewer false positives than <code>CoreADHD-4</code> and improving reclassification (cNRI +0.631, IDI +0.1163; both <em>P</em> = 0.001).",
+        h_bio: "4. Venous Whole-Blood Lead, Incremental Testing & Exploratory Mediation",
+        li_pb_assoc: "<strong>Adjusted Associations (2020–2023 Uniform Period, <em>N</em> = 1,165; 175 Events):</strong> Venous whole-blood Pb (median <strong>30.9 μg/L</strong> [3.09 μg/dL]; 1 SD = 12.36 μg/L) yielded aOR <strong>1.24</strong>/SD (95% CI 1.07–1.45, <em>P</em> = 0.005); Pb/Zn (μg/mg) yielded aOR <strong>1.24</strong>/SD (Q4 vs Q1 <strong>2.07</strong>, <em>P</em> = 0.003); Pb/Fe (μg/mg) yielded aOR <strong>1.25</strong>/SD (Q4 vs Q1 <strong>1.66</strong>, <em>P</em> = 0.036). Harrell four-knot RCS confirmed positive overall associations (<em>P</em><sub>overall</sub> ≤ 0.040) without evidence of nonlinearity (<em>P</em><sub>nonlin</sub> ≥ 0.333).",
+        li_pb_inc: "<strong>Within-Subcohort Refitted Incremental Discrimination:</strong> Neither trace elements (<em>n</em> = 546 → 294 holdout; standalone AUC 0.552; ΔAUC −0.019 to −0.007, <em>P</em> ≥ 0.373) nor 20 biochemistry/CBC markers (<em>n</em> = 1,686 5-fold CV; standalone 0.539; ΔAUC −0.003, <em>P</em> = 0.740) improved AUC over matched refitted <code>CL-LR14</code>.",
+        li_pb_med: "<strong>Exploratory Cross-Sectional Mediation (<em>n</em> = 840, 21 Pathways):</strong> Only Pb/Zn via SRS Social Cognition reached uncorrected nominal significance (+0.0294 [95% CI +0.0008 to +0.0614], nominal <em>P</em> = 0.037, PM 12.4%), failing 21-path BH-FDR correction (<em>q</em> ≥ 0.693; strictly hypothesis-generating).",
+        h_figs: "5. Main Manuscript Figures (Fig. 1–5)",
+        p_figs: "Click any thumbnail below to inspect the high-resolution figure in fullscreen, or open <a href=\"./eval/?tab=figures\"><strong>Evaluation Workbench → Main Figures (5)</strong></a> alongside interactive charts.",
+        h_gov: "6. Calibration Governance, Privacy & Navigation",
+        p_gov_1: "Because rising 2025 comorbidity recording (22.7% → 34.4%) coincided with systematic absolute-risk underestimation (slope 1.25; CITL +0.72; O/E 1.57; raw Brier 0.200 vs within-cohort intercept-recalibrated 0.181), multicenter external validation and local recalibration are needed before standalone clinical deployment.",
+        btn_go_eval: "Open 10-Tab Evaluation Workbench", btn_go_pred: "Open Online Risk Calculator",
+        ref_card: "<strong>Institutional Attribution &amp; Privacy Statement:</strong> Departments of Child Psychiatry and Child Health Care, Kunming Children's Hospital, Yunnan, China. This companion portal runs 100% locally in your browser using locked regression weights and aggregated statistics; zero patient records are stored or transmitted. Contact: <a href=\"mailto:chenjiyu1994@hotmail.com\">chenjiyu1994@hotmail.com</a>.",
+        footer_main: "School-Age ADHD Comorbid ID/LD Risk Stratification Portal · Kunming Children's Hospital",
+        footer_sub: "For medical clinical research only · Contact: chenjiyu1994@hotmail.com"
+      },
+      zh: {
+        brand: "ADHD 共病 ID/LD 风险分层平台",
+        nav_home: "研究总览", nav_eval: "10 维模型评估工作台", nav_predict: "在线风险计算器",
+        pill_cohort: "真实世界队列 · N = 3,422", pill_model: "主模型：CL-LR14 Firth 惩罚回归",
+        pill_val: "2025 时间验证 · n = 355", pill_privacy: "100% 浏览器本地运算 · 零数据上传",
+        hero_title: "学龄期注意缺陷多动障碍儿童共病智力及学习发育障碍的多信息源风险分层模型构建、时间验证及血铅探索性关联研究",
+        hero_sub: "整合常规家长与教师多信息源量表的 14 变量可解释预测模型（CL-LR14），用于优先排序有限的标准化智力评估资源，并同步呈现静脉全血铅、微量元素比值与常规血液指标的关联及增量评估结果。",
+        cta_calc: "打开在线风险计算器 →", cta_eval: "浏览 10 标签评估工作台",
+        kpi_n: "完整主队列（819 例 GrpID | GrpLD，23.9%）", kpi_auc: "2025 时间验证 AUROC（0.710–0.815）",
+        kpi_id: "明确 GrpID 亚型验证 AUROC（n = 337）", kpi_ap: "验证集 AUPRC / AP（基准患病率 0.344）",
+        kpi_tert: "锁定三分位 4.2 倍梯度（P = 2.34 × 10⁻¹²）", kpi_pb: "静脉全血 Pb 及比值 aOR/SD（N = 1,165）",
+        toc_title: "本页目录", toc_design: "1. 研究设计与时间切分", toc_arch: "2. 六域 CL-LR14 模型架构",
+        toc_perf: "3. 时间验证与 86 管线基准", toc_bio: "4. 全血铅关联与探索性中介",
+        toc_figs: "5. 正文主图预览（Fig. 1–5）", toc_gov: "6. 校准治理、隐私与导航",
+        h_design: "1. 研究设计、时间验证切分与 GrpID 诊断构成",
+        p_design_1: "自昆明市儿童医院 2019–2026 年 <strong>34,706</strong> 例儿科门诊记录中识别 <strong>7,044</strong> 名确诊 ADHD 儿童（GrpID 1,158 例；GrpID | GrpLD 1,426 例）。限定评估年龄 ≥6 岁并启动 11 种家长与教师常规量表组合的 3,564 例患儿，剔除 142 例（4.0%）部分缺失后，纳入 <strong>3,422</strong> 名 0% 缺失完整学龄期 ADHD 儿童构成主队列（中位年龄 <strong>8.1 岁</strong> [IQR 7.2–9.4]；男性 <strong>82.6%</strong>）。",
+        li_dev: "<strong>开发队列（2021 年 7 月 – 2024 年 12 月）：</strong><em>n</em> = 3,067，病历记录 GrpID | GrpLD 共 697 例（<strong>22.7%</strong>；GrpID 589 例、GrpLD 161 例）。全部 10 折 LASSO（<em>λ</em><sub>1se</sub> = 0.00896）、500 次 Bootstrap-LASSO 稳定锁定（≥80%，<em>k</em> = 14）、Firth 回归及 Youden（<code>0.2328</code>）与三分位界值（<code>0.1416</code> / <code>0.2625</code>）均严格在开发集内完成。",
+        li_val: "<strong>2025 年时间验证队列（2025 年 1 – 3 月）：</strong><em>n</em> = 355，共病事件 122 例（<strong>34.4%</strong>），含 <strong>104 例无问号明确诊断 GrpID</strong>（100.0%）与 24 例 GrpLD（其中 6 例两者并存：纯 GrpID 98 例、纯 GrpLD 18 例、并存 6 例）。",
+        li_sens: "<strong>多维稳健性敏感性分析：</strong>大样本替代年中切分（2024H2–2025H1；<em>n</em> = 1,154，325 例事件，AUROC <strong>0.715</strong> vs CoreADHD-4 0.590，<em>P</em> &lt; 0.001）、诊断时序限制（<em>n</em> = 347，AUROC <strong>0.752</strong>）及剔除开发集 89 例疑诊待排 GrpID 后重估（验证 AUROC <strong>0.762</strong>）均高度一致。",
+        h_arch: "2. 六大功能域多信息源架构（CL-LR14）",
+        p_arch: "遵循 Riley 最小样本量准则（14 参数需 1,038–1,206 例 vs 53 参数需 3,930–4,566 例；终模型 <code>EPP = 49.8</code>，VIF 1.30–2.72），500 次自助法 LASSO 锁定 <strong>14 项核心变量</strong>（入选率 83.8%–100.0%），呈现社会认知/注意/学业正向驱动与外显多动冲动负向对比的双极模式：",
+        dom_srs_t: "社会认知（SRS · 3 项）", dom_srs_d: "SRS 社会认知（+0.0724，最强正向标准化 β +0.317，入选率 100%）、社会沟通（+0.0274）与社会觉察（−0.0707 同域条件对比）。",
+        dom_t_t: "教师评定（学校情境 · 3 项）", dom_t_d: "SNAP-IV 教师版注意缺陷（+0.0460，入选率 100%）与 Conners 教师版注意不集中-被动（+0.3278）捕捉课堂持续认知负荷，对比教师版多动（−0.3178）。",
+        dom_acad_t: "学业与日常功能（3 项）", dom_acad_d: "WFIRS-P 学习与学校（+0.3255）、Conners-P 学习问题（+0.0974）及 QCD 晚间日常功能（−0.0519，得分越高日常适应越好）。",
+        dom_other_t: "执行、同伴、压力与核心多动对比（5 项）", dom_other_d: "PSI 亲子互动失调（+0.0255，100%）、SDQ 同伴问题（+0.0637）、BRIEF 物品整理（−0.0875，100%）、APSD 冲动（−0.1190）及 Conners-P 多动指数（−0.0615，全局 |SHAP| 第一）。",
+        h_perf: "3. 2025 年时间验证与 86 管线机器学习基准",
+        p_perf: "在 2025 年时间验证中（<em>n</em> = 355），锁定 <code>CL-LR14</code> 取得 AUROC <strong>0.762</strong>（95% CI 0.710–0.815；AUPRC <strong>0.667</strong>），显著优于 <code>CoreADHD-4</code>（0.636；ΔAUC +0.127，<em>P</em> = 0.00023）与单变量学习问题（0.605，<em>P</em> = 0.00010），数值上高于 500 棵树 <code>RF-53</code>（0.727，<em>P</em> = 0.081），并在精简 73.6% 变量后与全变量 <code>Ridge-53</code>（0.773，<em>P</em> = 0.342）相近。零重训条件下，面向明确 GrpID 保持 AUROC <strong>0.751</strong>（<em>P</em> = 0.001），互斥纯 GrpID <strong>0.750</strong>，纯 GrpLD <strong>0.826</strong>。",
+        p_bench: "在覆盖 4 大算法族的 <strong>86 条多复杂度机器学习管线</strong>中，前 36 名全部为线性与正则化模型（上限 <code>plsRglm+Top35</code> 为 0.777），而树模型与核支持向量机普遍出现剧烈训练-验证衰减（<code>RF-53</code> 0.999 → 0.727，Δ = −0.272；SVM 达 −0.29）。在锁定 Youden 截断值（<code>0.2328</code>）下，<code>CL-LR14</code> 较 <code>CoreADHD-4</code> 净增 14 例真阳性并减少 22 例假阳性，重分类显著改善（cNRI +0.631、IDI +0.1163，均 <em>P</em> = 0.001）。",
+        h_bio: "4. 静脉全血铅关联、内部重拟合增量检验与探索性中介",
+        li_pb_assoc: "<strong>多因素调整关联（2020–2023 统一检验期，<em>N</em> = 1,165；175 例事件）：</strong>静脉全血 Pb（中位数 <strong>30.9 μg/L</strong> [3.09 μg/dL]；1 SD = 12.36 μg/L）每 SD aOR <strong>1.24</strong>（95% CI 1.07–1.45，<em>P</em> = 0.005）；Pb/Zn（μg/mg）每 SD <strong>1.24</strong>（Q4 vs Q1 <strong>2.07</strong>，<em>P</em> = 0.003）；Pb/Fe（μg/mg）每 SD <strong>1.25</strong>（Q4 vs Q1 <strong>1.66</strong>，<em>P</em> = 0.036）。Harrell 四节点 RCS 呈正向总体关联（<em>P</em><sub>overall</sub> ≤ 0.040）且未检出非线性（<em>P</em><sub>nonlin</sub> ≥ 0.333）。",
+        li_pb_inc: "<strong>内部子队列样本外重拟合增量验证：</strong>全血微量元素（<em>n</em> = 546 → 294 后置验证；单独 AUC 0.552；ΔAUC −0.019 至 −0.007，<em>P</em> ≥ 0.373）与 20 项常规生化/血常规（<em>n</em> = 1,686 五折交叉验证；单独 0.539；ΔAUC −0.003，<em>P</em> = 0.740）均未带来个体判别增益。",
+        li_pb_med: "<strong>横断面探索性中介分析（<em>n</em> = 840，21 条路径）：</strong>仅 Pb/Zn 经 SRS 社会认知达未校正名义显著（+0.0294 [95% CI +0.0008 至 +0.0614]，名义 <em>P</em> = 0.037，中介比例 12.4%），但 21 路径 BH-FDR 校正均未通过（<em>q</em> ≥ 0.693，仅作探索性假说生成）。",
+        h_figs: "5. 正文主图预览（Fig. 1–5）",
+        p_figs: "点击下方任意缩略图即可全屏查看 300 DPI 正文主图，或前往 <a href=\"./eval/?tab=figures\"><strong>10 维模型评估工作台 → 正文主图（5 张）</strong></a> 结合交互图表浏览。",
+        h_gov: "6. 校准治理、隐私声明与平台导航",
+        p_gov_1: "受 2025 年共病记录率上升（22.7% → 34.4%）影响，模型在时间验证中出现绝对风险低估（斜率 1.25；CITL +0.72；O/E 1.57；原始 Brier 0.200，同队列截距重校准后 0.181），用于常规临床决策前须开展多中心外部验证与本地截距校准。",
+        btn_go_eval: "进入 10 维评估工作台", btn_go_pred: "打开在线风险计算器",
+        ref_card: "<strong>单位归属与隐私声明：</strong>昆明医科大学附属儿童医院（昆明市儿童医院）儿童精神科 / 儿童保健科。本平台全部模型推断均在本地浏览器完成，仅使用锁定回归系数与汇总统计量，不收集、存储或上传任何个体患者数据。联系邮箱：<a href=\"mailto:chenjiyu1994@hotmail.com\">chenjiyu1994@hotmail.com</a>。",
+        footer_main: "学龄期 ADHD 共病 ID/LD 风险分层平台 · 昆明市儿童医院儿童精神科 / 儿童保健科",
+        footer_sub: "仅用于医学临床研究 · 联系邮箱：chenjiyu1994@hotmail.com"
+      }
+    };
+
+    let lang = localStorage.getItem("adhd_id_lang") || "en";
+    let figsCache = [];
+
+    function renderHomeFigs() {
+      const grid = document.getElementById("home-fig-grid");
+      if (!grid || !figsCache.length) return;
+      grid.innerHTML = figsCache.map((f, i) => `
+        <div class="fig-card" data-idx="${i}">
+          <img src="./static/figures/${f.file}?v=20261231" alt="${lang === 'zh' ? f.title_zh : f.title_en}" loading="lazy">
+          <div class="fig-meta">
+            <div class="fig-num">${f.num}</div>
+            <div class="fig-title">${lang === 'zh' ? f.title_zh : f.title_en}</div>
+          </div>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".fig-card").forEach(el => {
+        el.addEventListener("click", () => openLightbox(figsCache[Number(el.dataset.idx)]));
+      });
+    }
+
+    function openLightbox(f) {
+      document.getElementById("lb-title").textContent = `${f.num} · ${lang === 'zh' ? f.title_zh : f.title_en}`;
+      document.getElementById("lb-img").src = `./static/figures/${f.file}?v=20261231`;
+      document.getElementById("lb-cap").textContent = lang === 'zh' ? f.caption_zh : f.caption_en;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function applyLang(l) {
+      lang = l;
+      localStorage.setItem("adhd_id_lang", l);
+      document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      const dict = I18N[l];
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
+      renderHomeFigs();
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.getElementById("nav-toggle").addEventListener("click", () => document.getElementById("site-nav").classList.toggle("open"));
+    document.getElementById("toc-toggle").addEventListener("click", () => {
+      const sb = document.getElementById("toc-sidebar");
+      sb.classList.toggle("collapsed");
+      document.getElementById("toc-arrow").textContent = sb.classList.contains("collapsed") ? "▸" : "▾";
+    });
+    document.getElementById("lb-close").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+    document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.target.classList.remove("open"); });
+
+    fetch("./data/figures_manifest.json").then(r => r.json()).then(d => { figsCache = d.figures || []; renderHomeFigs(); });
+    applyLang(lang);
+  </script>
+</body>
+</html>

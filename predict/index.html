@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Online Risk Calculator — ADHD + ID/LD Risk Portal (CL-LR14)</title>
+  <link rel="stylesheet" href="../static/style.css?v=20261231">
+  <script src="../static/echarts.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../" class="site-title">
+        <span class="title-icon" aria-hidden="true">ID</span>
+        <span data-i18n="brand">ADHD–ID/LD Risk Portal</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="../" data-i18n="nav_home">Overview</a></li>
+          <li><a href="../eval/" data-i18n="nav_eval">Evaluation Workbench</a></li>
+          <li><a href="./" class="active" data-i18n="nav_predict">Risk Calculator</a></li>
+          <li>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button type="button" data-lang="en" class="active">EN</button>
+              <button type="button" data-lang="zh">中文</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-head">
+        <h1 data-i18n="page_title">Interactive Multi-Informant Risk Calculator (CL-LR14)</h1>
+        <p data-i18n="page_sub">Exact client-side Firth logistic inference for recorded comorbid intellectual developmental delay/disability or specific learning disorder (GrpID | GrpLD) in school-age children with ADHD. Blank fields auto-impute to development medians (n = 3,067).</p>
+      </div>
+
+      <div class="pw-layout">
+        <!-- LEFT: Schema-Driven Form -->
+        <section class="pw-form-card">
+          <div class="pw-toolbar">
+            <div>
+              <label for="model-select" style="font-weight:600;font-size:13px;" data-i18n="lbl_model">Model Mode</label>
+              <select id="model-select" style="margin-top:4px;">
+                <option value="cl_lr14">CL-LR14 (Primary Locked Firth, 14 vars)</option>
+                <option value="all">All 4 Locked Models Consensus</option>
+                <option value="cl_lr12_reduced">Reduced-Overlap CL-LR12 (12 vars)</option>
+                <option value="cl_lr11_parent">Parent-Only CL-LR11 (11 vars)</option>
+                <option value="core_adhd4">CoreADHD-4 (Comparator, 4 vars)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-weight:600;font-size:13px;" data-i18n="lbl_demo">Synthetic Teaching Cases</label>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;" id="demo-btns"></div>
+            </div>
+          </div>
+
+          <div class="pw-presets" style="margin:12px 0 14px;">
+            <div style="font-weight:600;font-size:13px;margin-bottom:6px;" data-i18n="lbl_preset">Locked Decision Threshold Preset (Development Cohort)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;" id="preset-btns"></div>
+            <div id="preset-note" style="font-size:12px;color:#475569;margin-top:6px;"></div>
+          </div>
+
+          <form id="calc-form" novalidate>
+            <div id="form-groups"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn btn-primary" data-i18n="btn_calc">Calculate Risk</button>
+              <button type="button" class="btn btn-secondary" id="btn-reset" data-i18n="btn_reset">Reset to Dev Medians</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT: Sticky KD v2.2 Results Panel -->
+        <aside class="pw-result-card">
+          <div class="pw-res-header">
+            <div>
+              <div style="font-size:12px;color:#64748b;font-weight:600;" data-i18n="res_tag">CL-LR14 RISK ESTIMATE</div>
+              <div class="pw-prob-big" id="res-prob">—</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="risk-badge" id="res-tier">—</span>
+              <div style="font-size:12px;color:#475569;margin-top:6px;" id="res-pctile">—</div>
+            </div>
+          </div>
+
+          <div class="pw-meta-strip" id="res-meta-strip"></div>
+          <div id="res-alerts" style="margin:8px 0;"></div>
+
+          <div class="pw-chart-block">
+            <h4 data-i18n="ch_place_t">2025 Validation Cohort Risk Placement (n = 355)</h4>
+            <div id="chart-placement" style="height:230px;width:100%;"></div>
+          </div>
+
+          <div class="pw-chart-block">
+            <h4 data-i18n="ch_drv_t">Individualized Log-Odds Drivers (vs Dev Medians)</h4>
+            <div id="chart-drivers" style="height:270px;width:100%;"></div>
+          </div>
+
+          <div class="pw-chart-block">
+            <h4 data-i18n="ch_cons_t">4-Model Consensus Comparison (Bars &amp; ◆ Cutoffs)</h4>
+            <div id="consensus-badge" style="margin-bottom:6px;font-size:12.5px;font-weight:600;"></div>
+            <div id="chart-consensus" style="height:200px;width:100%;"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div data-i18n="footer_main">School-Age ADHD Comorbid ID/LD Risk Stratification Portal · Kunming Children's Hospital</div>
+    <div class="footer-meta" data-i18n="footer_sub">For medical clinical research only · Contact: chenjiyu1994@hotmail.com</div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        brand: "ADHD–ID/LD Risk Portal", nav_home: "Overview", nav_eval: "Evaluation Workbench", nav_predict: "Risk Calculator",
+        page_title: "Interactive Multi-Informant Risk Calculator (CL-LR14)",
+        page_sub: "Exact client-side Firth logistic inference for recorded comorbid intellectual developmental delay/disability or specific learning disorder (GrpID | GrpLD) in school-age children with ADHD. Blank fields auto-impute to development medians (n = 3,067).",
+        lbl_model: "Model Mode", lbl_demo: "Synthetic Teaching Cases",
+        lbl_preset: "Locked Decision Threshold Preset (Development Cohort)",
+        btn_calc: "Calculate Risk", btn_reset: "Reset to Dev Medians",
+        res_tag: "PREDICTED RISK PROBABILITY",
+        ch_place_t: "2025 Validation Cohort Risk Placement (n = 355)",
+        ch_drv_t: "Individualized Log-Odds Drivers (vs Dev Medians)",
+        ch_cons_t: "4-Model Consensus Comparison (Bars & ◆ Cutoffs)",
+        footer_main: "School-Age ADHD Comorbid ID/LD Risk Stratification Portal · Kunming Children's Hospital",
+        footer_sub: "For medical clinical research only · Contact: chenjiyu1994@hotmail.com"
+      },
+      zh: {
+        brand: "ADHD 共病 ID/LD 风险分层平台", nav_home: "研究总览", nav_eval: "10 维模型评估工作台", nav_predict: "在线风险计算器",
+        page_title: "多信息源在线风险计算器（CL-LR14）",
+        page_sub: "基于开发集锁定 Firth 回归方程的浏览器本地精确推理，用于评估学龄期 ADHD 儿童共病智力或学习发育障碍（GrpID | GrpLD）风险。留空字段自动以开发集中位数（n = 3,067）插补。",
+        lbl_model: "模型模式", lbl_demo: "合成教学示例（一键填充）",
+        lbl_preset: "锁定决策阈值预设（源自开发队列）",
+        btn_calc: "计算个体风险", btn_reset: "重置为开发集中位数",
+        res_tag: "个体预测概率（原始锁定方程）",
+        ch_place_t: "2025 验证队列风险分布定位（n = 355）",
+        ch_drv_t: "个体化 Log-Odds 特征驱动（相对开发集中位数）",
+        ch_cons_t: "4 模型横向一致性对比（柱条与 ◆ 锁定截断值）",
+        footer_main: "学龄期 ADHD 共病 ID/LD 风险分层平台 · 昆明市儿童医院儿童精神科 / 儿童保健科",
+        footer_sub: "仅用于医学临床研究 · 联系邮箱：chenjiyu1994@hotmail.com"
+      }
+    };
+
+    let lang = localStorage.getItem("adhd_id_lang") || "en";
+    let manifest, schema, labelsData, weightsData, demoCases;
+    let activeThreshold = 0.2328;
+    let activePresetId = "youden";
+    const charts = {};
+
+    function expit(z) { return 1.0 / (1.0 + Math.exp(-Math.max(-35, Math.min(35, z)))); }
+    function getChart(id) {
+      if (!charts[id]) charts[id] = echarts.init(document.getElementById(id));
+      return charts[id];
+    }
+
+    function computeModel(modelKey, inputs) {
+      const m = weightsData.models[modelKey];
+      let lp = m.intercept;
+      const drivers = [];
+      let imputed = 0;
+      const outOfRange = [];
+      for (const [f, beta] of Object.entries(m.coef)) {
+        const meta = labelsData.features.find(x => x.name === f);
+        let raw = inputs[f];
+        if (raw === "" || raw === null || raw === undefined || Number.isNaN(Number(raw))) {
+          raw = m.ref_median[f];
+          imputed++;
+        } else {
+          raw = Number(raw);
+          if (meta && (raw < meta.min || raw > meta.max)) outOfRange.push(lang === "zh" ? meta.label_zh : meta.label_en);
+        }
+        lp += beta * raw;
+        const delta = beta * (raw - m.ref_median[f]);
+        drivers.push({
+          feature: f,
+          label: meta ? (lang === "zh" ? meta.label_zh : meta.label_en) : f,
+          contrib: delta,
+          raw
+        });
+      }
+      const prob = expit(lp);
+      const probRecal = expit(lp + (m.intercept_shift || 0));
+      const q = m.cohort_risk_dist.quantiles_101;
+      let pctile = 0;
+      if (q && q.length >= 2) {
+        if (prob <= q[0]) {
+          pctile = 0;
+        } else if (prob >= q[q.length - 1]) {
+          pctile = 100;
+        } else {
+          let lo = 0, hi = q.length - 1;
+          while (hi - lo > 1) {
+            const mid = (lo + hi) >> 1;
+            if (q[mid] <= prob) lo = mid; else hi = mid;
+          }
+          const span = q[hi] - q[lo];
+          const frac = span > 1e-12 ? (prob - q[lo]) / span : 0;
+          pctile = Math.max(0, Math.min(100, Math.round(lo + frac)));
+        }
+      }
+      drivers.sort((a, b) => Math.abs(b.contrib) - Math.abs(a.contrib));
+      return { modelKey, m, lp, prob, probRecal, pctile, drivers, imputed, outOfRange };
+    }
+
+    function readInputs() {
+      const out = {};
+      document.querySelectorAll("#calc-form input[data-feat]").forEach(inp => {
+        out[inp.dataset.feat] = inp.value === "" ? "" : Number(inp.value);
+      });
+      return out;
+    }
+
+    function buildForm() {
+      const container = document.getElementById("form-groups");
+      const grouped = {};
+      for (const g of labelsData.groups_order) grouped[g] = [];
+      for (const f of labelsData.features) {
+        if (!grouped[f.group]) grouped[f.group] = [];
+        grouped[f.group].push(f);
+      }
+      container.innerHTML = labelsData.groups_order.filter(g => grouped[g].length).map(g => {
+        const gm = labelsData.groups_meta[g] || { en: g, zh: g };
+        const title = lang === "zh" ? gm.zh : gm.en;
+        const isOpt = g === "Core ADHD Comparator Only";
+        const fieldsHtml = grouped[g].map(f => `
+          <div class="pw-field">
+            <label for="inp-${f.name}">${lang === "zh" ? f.label_zh : f.label_en}</label>
+            <input type="number" id="inp-${f.name}" data-feat="${f.name}" step="${f.step}" min="${f.min}" max="${f.max}" placeholder="${f.median}" value="${f.median}">
+            <div class="pw-hint">${lang === "zh" ? `范围 ${f.min}–${f.max} · 中位数 ${f.median}` : `Range ${f.min}–${f.max} · Med ${f.median}`}</div>
+          </div>
+        `).join("");
+        if (isOpt) {
+          return `<details class="pw-group" style="margin-top:10px;"><summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:#475569;padding:6px 0;">${title}</summary><div class="pw-grid" style="margin-top:8px;">${fieldsHtml}</div></details>`;
+        }
+        return `<div class="pw-group"><h3>${title}</h3><div class="pw-grid">${fieldsHtml}</div></div>`;
+      }).join("");
+
+      container.querySelectorAll("input[data-feat]").forEach(inp => inp.addEventListener("input", runCalculation));
+    }
+
+    function renderPresets() {
+      const box = document.getElementById("preset-btns");
+      box.innerHTML = manifest.threshold_presets.map(p => `
+        <button type="button" class="btn btn-sm ${p.id === activePresetId ? 'btn-primary' : 'btn-secondary'}" data-preset="${p.id}">
+          ${lang === "zh" ? p.label_zh : p.label_en}
+        </button>
+      `).join("");
+      const cur = manifest.threshold_presets.find(p => p.id === activePresetId) || manifest.threshold_presets[1];
+      document.getElementById("preset-note").textContent = lang === "zh" ? cur.note_zh : cur.note_en;
+      box.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          const p = manifest.threshold_presets.find(x => x.id === btn.dataset.preset);
+          activePresetId = p.id;
+          activeThreshold = p.threshold;
+          renderPresets();
+          runCalculation();
+        };
+      });
+    }
+
+    function renderDemoButtons() {
+      const box = document.getElementById("demo-btns");
+      const shortLbl = {
+        low_risk: lang === "zh" ? "低危示例" : "Low Risk",
+        intermediate_risk: lang === "zh" ? "中危示例" : "Intermediate",
+        high_risk: lang === "zh" ? "高危示例" : "High Risk"
+      };
+      box.innerHTML = demoCases.cases.map(c => `<button type="button" class="btn btn-secondary btn-sm" data-demo="${c.id}">${shortLbl[c.id] || c.id}</button>`).join("");
+      box.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          const c = demoCases.cases.find(x => x.id === btn.dataset.demo);
+          for (const [k, v] of Object.entries(c.inputs)) {
+            const el = document.getElementById(`inp-${k}`);
+            if (el) el.value = v;
+          }
+          runCalculation();
+        };
+      });
+    }
+
+    function runCalculation() {
+      const mode = document.getElementById("model-select").value;
+      const primaryKey = mode === "all" ? "cl_lr14" : mode;
+      const inputs = readInputs();
+      const res = computeModel(primaryKey, inputs);
+      const thr = primaryKey === "cl_lr14" ? activeThreshold : res.m.cutoff;
+
+      document.getElementById("res-prob").textContent = `${(res.prob * 100).toFixed(1)}%`;
+      const [tLo, tHi] = manifest.tertiles;
+      let tierText, tierClass;
+      if (primaryKey === "cl_lr14") {
+        if (res.prob >= tHi) { tierText = lang === "zh" ? "高危分层 (≥26.3%)" : "High Tertile (≥26.3%)"; tierClass = "high"; }
+        else if (res.prob >= tLo) { tierText = lang === "zh" ? "中危分层 (14.2%–26.3%)" : "Intermediate (14.2%–26.3%)"; tierClass = "mid"; }
+        else { tierText = lang === "zh" ? "低危分层 (<14.2%)" : "Low Tertile (<14.2%)"; tierClass = "low"; }
+      } else {
+        const pos = res.prob >= thr;
+        tierText = pos ? (lang === "zh" ? "高于阈值 (高危)" : "Above Cutoff (High)") : (lang === "zh" ? "低于阈值 (低危)" : "Below Cutoff (Low)");
+        tierClass = pos ? "high" : "low";
+      }
+      const badge = document.getElementById("res-tier");
+      badge.textContent = tierText;
+      badge.className = `risk-badge ${tierClass}`;
+      document.getElementById("res-pctile").textContent = lang === "zh" ? `2025 验证队列百分位：P${res.pctile}（n = 355）` : `2025 Val Cohort Percentile: P${res.pctile} (n = 355)`;
+
+      const verdict = res.prob >= thr ? (lang === "zh" ? "建议优先转诊评估" : "Flagged for Priority Evaluation") : (lang === "zh" ? "常规随访观察" : "Below Selected Cutoff");
+      document.getElementById("res-meta-strip").innerHTML = `
+        <span><strong>${lang === "zh" ? "当前阈值 τ：" : "Cutoff τ:"}</strong> ${(thr*100).toFixed(2)}% (${verdict})</span>
+        <span><strong>${lang === "zh" ? "探索性截距重校准参考*：" : "Recalibrated Ref.*:"}</strong> ${(res.probRecal*100).toFixed(1)}%</span>
+      `;
+
+      const alerts = [];
+      if (res.imputed > 0) alerts.push(`<div class="pw-alert info">${lang === "zh" ? `提示：${res.imputed} 项空白输入已自动按开发集中位数插补。` : `Note: ${res.imputed} blank field(s) auto-imputed to development medians.`}</div>`);
+      if (res.outOfRange.length > 0) alerts.push(`<div class="pw-alert warn">${lang === "zh" ? `超范围提示：${res.outOfRange.join("、")} 超出开发集观测范围。` : `Range alert: ${res.outOfRange.join(", ")} outside observed development range.`}</div>`);
+      document.getElementById("res-alerts").innerHTML = alerts.join("");
+
+      // 1. KD v2.2 Cohort Risk Distribution Placement Plot (smart non-overlapping horizontal labels)
+      const bins = res.m.cohort_risk_dist.bins;
+      const chP = getChart("chart-placement");
+      const thrPct = +(thr * 100).toFixed(1);
+      const youPct = +(res.prob * 100).toFixed(1);
+      const recPct = +(res.probRecal * 100).toFixed(1);
+      const lblYou = lang === "zh" ? `当前 ${youPct}%` : `You ${youPct}%`;
+      const lblThr = lang === "zh" ? `阈值 τ ${thrPct}%` : `τ ${thrPct}%`;
+      const lblRec = lang === "zh" ? `重校准 ${recPct}%` : `Recal ${recPct}%`;
+      const thrAlign = youPct <= thrPct ? "left" : "right";
+      const recAlign = recPct >= youPct ? "left" : "right";
+      chP.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        grid: { left: 48, right: 24, top: 34, bottom: 44 },
+        xAxis: { type: "value", min: 0, max: 100, name: lang === "zh" ? "预测概率 (%)" : "Predicted Risk (%)", nameLocation: "middle", nameGap: 26 },
+        yAxis: { type: "value", name: lang === "zh" ? "验证人数" : "Val n", nameLocation: "middle", nameGap: 32, splitNumber: 4 },
+        series: [
+          {
+            name: lang === "zh" ? "非共病对照" : "Non-ID/LD", type: "bar", barWidth: "85%", stack: "c",
+            itemStyle: { color: "#cbd5e1" },
+            data: bins.map(b => [Math.round((b.lo + b.hi) * 50), b.neg])
+          },
+          {
+            name: lang === "zh" ? "病历记录共病" : "Recorded ID/LD", type: "bar", barWidth: "85%", stack: "c",
+            itemStyle: { color: "#fca5a5" },
+            data: bins.map(b => [Math.round((b.lo + b.hi) * 50), b.pos]),
+            markLine: {
+              silent: true, symbol: "none",
+              data: [
+                {
+                  xAxis: thrPct,
+                  lineStyle: { color: "#334155", type: "dashed", width: 1.6 },
+                  label: { formatter: lblThr, position: "insideMiddleTop", rotate: 0, align: thrAlign, distance: 6, color: "#334155", backgroundColor: "rgba(255,255,255,0.85)", padding: [2, 4], borderRadius: 3, fontSize: 10 }
+                },
+                {
+                  xAxis: youPct,
+                  lineStyle: { color: "#b91c1c", type: "solid", width: 2.6 },
+                  label: { formatter: lblYou, position: "end", rotate: 0, distance: 6, color: "#b91c1c", fontWeight: "bold", fontSize: 11 }
+                },
+                {
+                  xAxis: recPct,
+                  lineStyle: { color: "#0f766e", type: "dotted", width: 1.8 },
+                  label: { formatter: lblRec, position: "insideStartTop", rotate: 0, align: recAlign, distance: 6, color: "#0f766e", backgroundColor: "rgba(255,255,255,0.85)", padding: [2, 4], borderRadius: 3, fontSize: 10 }
+                }
+              ]
+            }
+          }
+        ]
+      });
+
+      // 2. Local Log-Odds Driver Bar Chart (containLabel prevents ANY left clipping in EN/ZH)
+      const topDrv = res.drivers.slice(0, 10).reverse();
+      const chD = getChart("chart-drivers");
+      chD.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: p => `${p[0].name}: ${p[0].value >= 0 ? "+" : ""}${Number(p[0].value).toFixed(3)} log-odds` },
+        grid: { left: 10, right: 24, top: 10, bottom: 38, containLabel: true },
+        xAxis: { type: "value", name: lang === "zh" ? "Log-Odds 贡献值" : "Δ Log-Odds", nameLocation: "middle", nameGap: 24, splitNumber: 4, axisLabel: { hideOverlap: true } },
+        yAxis: { type: "category", data: topDrv.map(d => d.label), axisLabel: { fontSize: 10.5 } },
+        series: [{
+          type: "bar",
+          data: topDrv.map(d => ({ value: +d.contrib.toFixed(4), itemStyle: { color: d.contrib >= 0 ? "#b91c1c" : "#2563eb" } }))
+        }]
+      });
+
+      // 3. 4-Model Consensus Chart (smart label offset avoids ◆ collision & right-edge 100% clipping)
+      const allKeys = ["cl_lr14", "cl_lr12_reduced", "cl_lr11_parent", "core_adhd4"];
+      const allRes = allKeys.map(k => computeModel(k, inputs));
+      const votes = allRes.filter(r => r.prob >= (r.modelKey === "cl_lr14" ? activeThreshold : r.m.cutoff)).length;
+      const consTxt = votes === 4
+        ? (lang === "zh" ? "一致高危共识（4/4 模型高于各自锁定阈值）" : "Unanimous High-Risk Consensus (4/4 above cutoffs)")
+        : votes === 0
+          ? (lang === "zh" ? "一致低危共识（0/4 模型高于各自锁定阈值）" : "Unanimous Low-Risk Consensus (0/4 above cutoffs)")
+          : (lang === "zh" ? `分歧/多数共识（${votes}/4 模型高于各自锁定阈值）` : `Split / Majority Vote (${votes}/4 above cutoffs)`);
+      document.getElementById("consensus-badge").textContent = consTxt;
+
+      const chC = getChart("chart-consensus");
+      const shortNames = lang === "zh"
+        ? { cl_lr14: "CL-LR14 (主模型)", cl_lr12_reduced: "CL-LR12 (缩减)", cl_lr11_parent: "CL-LR11 (纯家长)", core_adhd4: "CoreADHD-4" }
+        : { cl_lr14: "CL-LR14 (Primary)", cl_lr12_reduced: "CL-LR12 (Red.)", cl_lr11_parent: "CL-LR11 (Parent)", core_adhd4: "CoreADHD-4" };
+      const revRes = [...allRes].reverse();
+      chC.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        grid: { left: 12, right: 54, top: 10, bottom: 28, containLabel: true },
+        xAxis: { type: "value", min: 0, max: 100, interval: 25, axisLabel: { formatter: "{value}%" } },
+        yAxis: { type: "category", data: revRes.map(r => shortNames[r.modelKey]), axisLabel: { fontSize: 11 } },
+        series: [
+          {
+            name: lang === "zh" ? "预测概率 (%)" : "Predicted Risk (%)", type: "bar", barWidth: 16,
+            data: revRes.map(r => {
+              const pVal = +(r.prob * 100).toFixed(1);
+              const cVal = +((r.modelKey === "cl_lr14" ? activeThreshold : r.m.cutoff) * 100).toFixed(1);
+              // If cutoff diamond sits right after bar end (0 <= cVal - pVal <= 12), shift label past diamond
+              const gap = cVal - pVal;
+              const dx = (gap >= -1.5 && gap <= 12) ? Math.round(gap * 2.1 + 14) : 4;
+              return {
+                value: pVal,
+                itemStyle: { color: r.modelKey === "cl_lr14" ? "#b91c1c" : "#64748b" },
+                label: { show: true, position: "right", distance: dx, formatter: `${pVal.toFixed(1)}%`, fontSize: 10.5, color: "#1e293b" }
+              };
+            })
+          },
+          {
+            name: lang === "zh" ? "锁定阈值 τ" : "Cutoff τ", type: "scatter", symbol: "diamond", symbolSize: 10,
+            itemStyle: { color: "#0f172a" },
+            data: revRes.map(r => +((r.modelKey === "cl_lr14" ? activeThreshold : r.m.cutoff) * 100).toFixed(1))
+          }
+        ]
+      });
+    }
+
+    function updateModelSelectLabels() {
+      const sel = document.getElementById("model-select");
+      const map = lang === "zh" ? {
+        cl_lr14: "CL-LR14（锁定主模型，14 变量）",
+        all: "全部 4 个锁定模型一致性对比",
+        cl_lr12_reduced: "缩减重叠模型 CL-LR12（12 变量）",
+        cl_lr11_parent: "纯家长初筛模型 CL-LR11（11 变量）",
+        core_adhd4: "CoreADHD-4（核心症状基准，4 变量）"
+      } : {
+        cl_lr14: "CL-LR14 (Primary Locked Firth, 14 vars)",
+        all: "All 4 Locked Models Consensus",
+        cl_lr12_reduced: "Reduced-Overlap CL-LR12 (12 vars)",
+        cl_lr11_parent: "Parent-Only CL-LR11 (11 vars)",
+        core_adhd4: "CoreADHD-4 (Comparator, 4 vars)"
+      };
+      for (const opt of sel.options) { if (map[opt.value]) opt.textContent = map[opt.value]; }
+    }
+
+    function applyLang(l) {
+      lang = l;
+      localStorage.setItem("adhd_id_lang", l);
+      document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      const dict = I18N[l];
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+      updateModelSelectLabels();
+      const prevVals = labelsData ? readInputs() : null;
+      if (labelsData) {
+        buildForm();
+        if (prevVals) {
+          for (const [k, v] of Object.entries(prevVals)) {
+            const el = document.getElementById(`inp-${k}`);
+            if (el && v !== "") el.value = v;
+          }
+        }
+        renderPresets();
+        renderDemoButtons();
+        runCalculation();
+      }
+    }
+
+    async function init() {
+      [manifest, schema, labelsData, weightsData, demoCases] = await Promise.all([
+        fetch("../data/manifest.json").then(r => r.json()),
+        fetch("../data/schema.json").then(r => r.json()),
+        fetch("../data/feature-labels.json").then(r => r.json()),
+        fetch("../data/model_weights.json").then(r => r.json()),
+        fetch("../data/demo_cases.json").then(r => r.json()),
+      ]);
+      activeThreshold = manifest.default_threshold;
+      applyLang(lang);
+      document.getElementById("calc-form").addEventListener("submit", e => { e.preventDefault(); runCalculation(); });
+      document.getElementById("model-select").addEventListener("change", runCalculation);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        for (const f of labelsData.features) {
+          const el = document.getElementById(`inp-${f.name}`);
+          if (el) el.value = f.median;
+        }
+        runCalculation();
+      });
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.getElementById("nav-toggle").addEventListener("click", () => document.getElementById("site-nav").classList.toggle("open"));
+    window.addEventListener("resize", () => Object.values(charts).forEach(c => c && c.resize()));
+    init();
+  </script>
+</body>
+</html>

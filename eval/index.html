@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Evaluation Workbench — ADHD + ID/LD Risk Portal (CL-LR14)</title>
+  <link rel="stylesheet" href="../static/style.css?v=20261231">
+  <script src="../static/echarts.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../" class="site-title">
+        <span class="title-icon" aria-hidden="true">ID</span>
+        <span data-i18n="brand">ADHD–ID/LD Risk Portal</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="../" data-i18n="nav_home">Overview</a></li>
+          <li><a href="./" class="active" data-i18n="nav_eval">Evaluation Workbench</a></li>
+          <li><a href="../predict/" data-i18n="nav_predict">Risk Calculator</a></li>
+          <li>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button type="button" data-lang="en" class="active">EN</button>
+              <button type="button" data-lang="zh">中文</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-head">
+        <h1 data-i18n="page_title">10-Tab Model Evaluation Workbench (CL-LR14)</h1>
+        <p data-i18n="page_sub">Interactive audit of 2025 temporal validation (n = 355), definite GrpID &amp; sensitivity analyses, 86-pipeline ML benchmark, venous whole-blood trace elements (N = 1,165), and Main Figures 1–5.</p>
+      </div>
+
+      <section class="wb-cards">
+        <div class="wb-card ok"><div class="num">0.762</div><div class="label" data-i18n="k1">2025 Val AUROC (0.710–0.815)</div></div>
+        <div class="wb-card ok"><div class="num">0.751</div><div class="label" data-i18n="k2">Definite GrpID AUROC (n = 337)</div></div>
+        <div class="wb-card"><div class="num">0.667</div><div class="label" data-i18n="k3">Validation AP / AUPRC</div></div>
+        <div class="wb-card"><div class="num">1.25 / +0.72</div><div class="label" data-i18n="k4">Cal Slope / CITL (O/E 1.57)</div></div>
+        <div class="wb-card"><div class="num">0.200 → 0.181</div><div class="label" data-i18n="k5">Raw → Recalibrated Brier*</div></div>
+        <div class="wb-card"><div class="num">1.24–1.25</div><div class="label" data-i18n="k6">Venous Pb &amp; Ratios aOR/SD</div></div>
+      </section>
+
+      <div class="wb-tabs" id="wb-tabs" role="tablist">
+        <button type="button" class="wb-tab active" data-tab="models" data-i18n="t_models">1. Models &amp; Cohort</button>
+        <button type="button" class="wb-tab" data-tab="roc" data-i18n="t_roc">2. ROC &amp; PR</button>
+        <button type="button" class="wb-tab" data-tab="cal" data-i18n="t_cal">3. Calibration</button>
+        <button type="button" class="wb-tab" data-tab="dca" data-i18n="t_dca">4. DCA &amp; Stratification</button>
+        <button type="button" class="wb-tab" data-tab="shap" data-i18n="t_shap">5. SHAP Attribution</button>
+        <button type="button" class="wb-tab" data-tab="stab" data-i18n="t_stab">6. Stability &amp; k-Curve</button>
+        <button type="button" class="wb-tab" data-tab="nomo" data-i18n="t_nomo">7. Firth Formula</button>
+        <button type="button" class="wb-tab" data-tab="bench" data-i18n="t_bench">8. 86-ML &amp; Subtypes</button>
+        <button type="button" class="wb-tab" data-tab="bio" data-i18n="t_bio">9. Blood Lead &amp; Mediation</button>
+        <button type="button" class="wb-tab" data-tab="figures" data-i18n="t_figs">10. Main Figures (5)</button>
+      </div>
+
+      <!-- TAB 1: Models & Cohort -->
+      <section class="wb-panel active" id="panel-models">
+        <div class="wb-chart" id="chart-models" style="height:400px;"></div>
+        <div style="overflow-x:auto;margin-top:16px;" id="tbl-models"></div>
+      </section>
+
+      <!-- TAB 2: ROC & PR -->
+      <section class="wb-panel" id="panel-roc">
+        <p class="wb-note" id="roc-ap-note"></p>
+        <div class="wb-grid-2">
+          <div class="wb-chart" id="chart-roc" style="height:420px;"></div>
+          <div class="wb-chart" id="chart-pr" style="height:420px;"></div>
+        </div>
+        <h3 style="margin-top:18px;" data-i18n="h_delong">Paired DeLong Comparisons vs Locked CL-LR14 (2025 Validation, n = 355)</h3>
+        <div style="overflow-x:auto;" id="tbl-delong"></div>
+      </section>
+
+      <!-- TAB 3: Calibration -->
+      <section class="wb-panel" id="panel-cal">
+        <div class="wb-chart" id="chart-cal" style="height:400px;"></div>
+        <div style="overflow-x:auto;margin-top:16px;" id="tbl-cal"></div>
+      </section>
+
+      <!-- TAB 4: DCA & Stratification -->
+      <section class="wb-panel" id="panel-dca">
+        <div class="wb-grid-2">
+          <div class="wb-chart" id="chart-dca" style="height:390px;"></div>
+          <div class="wb-chart" id="chart-tertile" style="height:390px;"></div>
+        </div>
+        <h3 style="margin-top:18px;" data-i18n="h_dca_tbl">Discrete Clinical Decision Thresholds (0.20–0.45) &amp; Pencina Reclassification</h3>
+        <div style="overflow-x:auto;" id="tbl-dca"></div>
+      </section>
+
+      <!-- TAB 5: SHAP -->
+      <section class="wb-panel" id="panel-shap">
+        <p class="wb-note" data-i18n="note_shap">Probability-space permutation SHAP (200 antithetic permutations; 200-child development background E[f(x)] = 0.243) across all 355 children in 2025 temporal validation. Crimson = positive risk driver; Steel blue = inverse conditional contrast.</p>
+        <div class="wb-chart" id="chart-shap" style="height:440px;"></div>
+      </section>
+
+      <!-- TAB 6: Stability & k-Curve -->
+      <section class="wb-panel" id="panel-stab">
+        <div class="wb-grid-2">
+          <div class="wb-chart" id="chart-boot" style="height:430px;"></div>
+          <div class="wb-chart" id="chart-kcurve" style="height:430px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: Firth Formula -->
+      <section class="wb-panel" id="panel-nomo">
+        <div class="formula-box" id="firth-eq-box"></div>
+        <div style="overflow-x:auto;margin-top:14px;" id="tbl-nomo"></div>
+      </section>
+
+      <!-- TAB 8: 86-ML Benchmark & Subtypes -->
+      <section class="wb-panel" id="panel-bench">
+        <div class="wb-grid-2">
+          <div class="wb-chart" id="chart-pareto" style="height:425px;"></div>
+          <div class="wb-chart" id="chart-dumbbell" style="height:425px;"></div>
+        </div>
+        <h3 style="margin-top:18px;" data-i18n="h_subtypes">Clinical Subtype Validation (Including Definite GrpID) &amp; Sensitivity Analyses</h3>
+        <div style="overflow-x:auto;" id="tbl-subtypes"></div>
+      </section>
+
+      <!-- TAB 9: Venous Whole-Blood Lead, RCS & Exploratory Mediation -->
+      <section class="wb-panel" id="panel-bio">
+        <p class="wb-note" id="bio-specimen-note"></p>
+        <div class="wb-grid-2">
+          <div class="wb-chart" id="chart-pb-forest" style="height:395px;"></div>
+          <div class="wb-chart" id="chart-pb-rcs" style="height:395px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px;" id="rcs-switcher">
+          <button type="button" class="btn btn-primary btn-sm" data-rcs="Lead" data-i18n="rcs_pb">Blood Pb (μg/L)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-rcs="Pb/Zn" data-i18n="rcs_pbzn">Pb/Zn (μg/mg)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-rcs="Pb/Fe" data-i18n="rcs_pbfe">Pb/Fe (μg/mg)</button>
+        </div>
+        <h3 style="margin-top:14px;" data-i18n="h_bio_inc">Within-Subcohort Refitted Incremental Discrimination (Trace n = 294; Biochem+CBC n = 1,686)</h3>
+        <div style="overflow-x:auto;" id="tbl-bio-inc"></div>
+        <h3 style="margin-top:18px;" data-i18n="h_bio_med">Exploratory 2,000× Bootstrap Cross-Sectional Mediation (n = 840, 21 Pathways; BH-FDR q ≥ 0.693)</h3>
+        <div style="overflow-x:auto;" id="tbl-bio-med"></div>
+      </section>
+
+      <!-- TAB 10: Main Figures (5) -->
+      <section class="wb-panel" id="panel-figures">
+        <div class="fig-grid" id="eval-fig-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div data-i18n="footer_main">School-Age ADHD Comorbid ID/LD Risk Stratification Portal · Kunming Children's Hospital</div>
+    <div class="footer-meta" data-i18n="footer_sub">For medical clinical research only · Contact: chenjiyu1994@hotmail.com</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lb-title" style="font-weight:600;"></span>
+        <button type="button" class="lightbox-close" id="lb-close">✕ Close</button>
+      </div>
+      <img id="lb-img" src="" alt="">
+      <div id="lb-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        brand: "ADHD–ID/LD Risk Portal", nav_home: "Overview", nav_eval: "Evaluation Workbench", nav_predict: "Risk Calculator",
+        page_title: "10-Tab Model Evaluation Workbench (CL-LR14)",
+        page_sub: "Interactive audit of 2025 temporal validation (n = 355), definite GrpID & sensitivity analyses, 86-pipeline ML benchmark, venous whole-blood trace elements (N = 1,165), and Main Figures 1–5.",
+        k1: "2025 Val AUROC (0.710–0.815)", k2: "Definite GrpID AUROC (n = 337)", k3: "Validation AP / AUPRC",
+        k4: "Cal Slope / CITL (O/E 1.57)", k5: "Raw → Recalibrated Brier*", k6: "Venous Pb & Ratios aOR/SD",
+        t_models: "1. Models & Cohort", t_roc: "2. ROC & PR", t_cal: "3. Calibration", t_dca: "4. DCA & Stratification",
+        t_shap: "5. SHAP Attribution", t_stab: "6. Stability & k-Curve", t_nomo: "7. Firth Formula",
+        t_bench: "8. 86-ML & Subtypes", t_bio: "9. Blood Lead & Mediation", t_figs: "10. Main Figures (5)",
+        h_delong: "Paired DeLong Comparisons vs Locked CL-LR14 (2025 Validation, n = 355)",
+        h_dca_tbl: "Discrete Clinical Decision Thresholds (0.20–0.45) & Pencina Reclassification",
+        note_shap: "Probability-space permutation SHAP (200 antithetic permutations; 200-child development background E[f(x)] = 0.243) across all 355 children in 2025 temporal validation. Crimson = positive risk driver; Steel blue = inverse conditional contrast.",
+        h_subtypes: "Clinical Subtype Validation (Including Definite GrpID) & Sensitivity Analyses",
+        h_bio_inc: "Within-Subcohort Refitted Incremental Discrimination (Trace n = 294; Biochem+CBC n = 1,686)",
+        h_bio_med: "Exploratory 2,000× Bootstrap Cross-Sectional Mediation (n = 840, 21 Pathways; BH-FDR q ≥ 0.693)",
+        rcs_pb: "Blood Pb (μg/L)", rcs_pbzn: "Pb/Zn (μg/mg)", rcs_pbfe: "Pb/Fe (μg/mg)",
+        footer_main: "School-Age ADHD Comorbid ID/LD Risk Stratification Portal · Kunming Children's Hospital",
+        footer_sub: "For medical clinical research only · Contact: chenjiyu1994@hotmail.com"
+      },
+      zh: {
+        brand: "ADHD 共病 ID/LD 风险分层平台", nav_home: "研究总览", nav_eval: "10 维模型评估工作台", nav_predict: "在线风险计算器",
+        page_title: "10 维模型评估工作台（CL-LR14）",
+        page_sub: "交互式检视 2025 年时间验证（n = 355）、明确 GrpID 与多维敏感性、86 条机器学习基准、静脉全血微量元素关联与探索性中介（N = 1,165）及正文主图 1–5。",
+        k1: "2025 验证 AUROC（0.710–0.815）", k2: "明确 GrpID 亚型 AUROC（n = 337）", k3: "验证集 AP / AUPRC",
+        k4: "校准斜率 / CITL（O/E 1.57）", k5: "原始 → 重校准 Brier*", k6: "静脉血 Pb 及比值 aOR/SD",
+        t_models: "1. 模型与队列", t_roc: "2. ROC 与 PR", t_cal: "3. 校准度", t_dca: "4. DCA 与分层",
+        t_shap: "5. SHAP 归因", t_stab: "6. 稳定性与 k 曲线", t_nomo: "7. Firth 方程",
+        t_bench: "8. 86 管线与亚型", t_bio: "9. 血铅与探索性中介", t_figs: "10. 正文主图 (5)",
+        h_delong: "2025 年验证队列配对 DeLong 检验（对比锁定 CL-LR14，n = 355）",
+        h_dca_tbl: "离散决策阈值净获益（0.20–0.45）与 Pencina 重分类改善",
+        note_shap: "2025 年验证队列（n = 355）概率空间置换 SHAP（200 次对偶置换，200 例开发背景 E[f(x)] = 0.243）。绯红为正向风险驱动，钢蓝为负向条件对比。",
+        h_subtypes: "临床亚型验证（含明确 GrpID）与多维敏感性分析",
+        h_bio_inc: "内部子队列重拟合增量判别检验（微量元素 n = 294；生化+血常规 n = 1,686）",
+        h_bio_med: "2,000 次自助法横断面探索性中介全表（n = 840，21 路径；BH-FDR q ≥ 0.693）",
+        rcs_pb: "全血铅 Pb (μg/L)", rcs_pbzn: "铅锌比 Pb/Zn (μg/mg)", rcs_pbfe: "铅铁比 Pb/Fe (μg/mg)",
+        footer_main: "学龄期 ADHD 共病 ID/LD 风险分层平台 · 昆明市儿童医院儿童精神科 / 儿童保健科",
+        footer_sub: "仅用于医学临床研究 · 联系邮箱：chenjiyu1994@hotmail.com"
+      }
+    };
+
+    let lang = localStorage.getItem("adhd_id_lang") || "en";
+    const cache = {};
+    const charts = {};
+    let currentTab = "models";
+    let currentRcs = "Lead";
+
+    function getChart(id) {
+      const dom = document.getElementById(id);
+      if (!dom) return null;
+      if (!charts[id]) charts[id] = echarts.init(dom);
+      return charts[id];
+    }
+
+    async function loadJson(name) {
+      if (!cache[name]) cache[name] = await fetch(`../data/${name}.json`).then(r => r.json());
+      return cache[name];
+    }
+
+    function fmtP(p) {
+      if (p === null || p === undefined) return "Ref.";
+      if (p < 0.0001) return "&lt;0.0001";
+      if (p < 0.001) return p.toFixed(5);
+      return p.toFixed(3);
+    }
+
+    function makeTable(headers, rows) {
+      return `<table class="data-table"><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+
+    async function renderModels() {
+      const d = await loadJson("models");
+      const ch = getChart("chart-models");
+      const names = d.models.map(m => m.model);
+      const isZh = lang === "zh";
+      ch.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        legend: { top: 4 },
+        grid: { left: 64, right: 24, top: 42, bottom: 96 },
+        xAxis: { type: "category", data: names, axisLabel: { rotate: 18, fontSize: 11 } },
+        yAxis: { type: "value", min: 0.5, max: 0.85, name: "AUROC", nameLocation: "middle", nameGap: 46 },
+        series: [
+          { name: isZh ? "开发队列 AUC (n=3,067)" : "Dev AUC (n=3,067)", type: "bar", data: d.models.map(m => m.dev_auc), itemStyle: { color: "#64748b" } },
+          { name: isZh ? "2025 时间验证 AUC (n=355)" : "2025 Val AUC (n=355)", type: "bar", data: d.models.map(m => m.val_auc), itemStyle: { color: "#b91c1c" } }
+        ]
+      });
+      document.getElementById("tbl-models").innerHTML = makeTable(
+        isZh ? ["模型", "变量数 k", "开发集 AUC", "2025 验证 AUC (95% CI)", "AP / AUPRC", "ΔAUC (对比 CL-LR14)", "DeLong P"]
+             : ["Model", "k", "Dev AUC", "2025 Val AUC (95% CI)", "AP / AUPRC", "ΔAUC vs CL-LR14", "DeLong P"],
+        d.models.map(m => [
+          `<strong>${m.model}</strong>`, m.k, m.dev_auc.toFixed(3),
+          `${m.val_auc.toFixed(3)} (${m.ci_lo.toFixed(3)}–${m.ci_hi.toFixed(3)})`,
+          m.ap.toFixed(3), m.delong_p === null ? (isZh ? "参照" : "Ref.") : (m.d_auc >= 0 ? `+${m.d_auc.toFixed(3)}` : m.d_auc.toFixed(3)), fmtP(m.delong_p)
+        ])
+      );
+    }
+
+    async function renderRoc() {
+      const d = await loadJson("roc");
+      document.getElementById("roc-ap-note").textContent = lang === "zh" ? d.ap_note_zh : d.ap_note_en;
+      const entries = Object.entries(d.pr_roc_by_model);
+      const chR = getChart("chart-roc");
+      chR.setOption({
+        title: { text: "2025 Validation ROC Curves (n = 355)", left: "center", textStyle: { fontSize: 13 } },
+        tooltip: { trigger: "axis" },
+        legend: { bottom: 2, itemGap: 8, textStyle: { fontSize: 10 } },
+        grid: { left: 64, right: 20, top: 38, bottom: 114 },
+        xAxis: { type: "value", min: 0, max: 1, name: "1 − Specificity", nameLocation: "middle", nameGap: 24 },
+        yAxis: { type: "value", min: 0, max: 1, name: "Sensitivity", nameLocation: "middle", nameGap: 46 },
+        series: [
+          ...entries.map(([nm, v]) => ({
+            name: `${nm} (${v.auc.toFixed(3)})`, type: "line", showSymbol: false,
+            lineStyle: { width: nm.startsWith("CL-LR14") ? 3 : 1.7, color: v.color },
+            itemStyle: { color: v.color },
+            data: v.roc.fpr.map((x, i) => [x, v.roc.tpr[i]])
+          })),
+          { name: "Chance", type: "line", showSymbol: false, lineStyle: { type: "dashed", color: "#cbd5e1", width: 1.2 }, data: [[0,0],[1,1]] }
+        ]
+      });
+      const chP = getChart("chart-pr");
+      chP.setOption({
+        title: { text: "2025 Validation PR Curves (Prev = 0.344)", left: "center", textStyle: { fontSize: 13 } },
+        tooltip: { trigger: "axis" },
+        legend: { bottom: 2, itemGap: 8, textStyle: { fontSize: 10 } },
+        grid: { left: 64, right: 20, top: 38, bottom: 114 },
+        xAxis: { type: "value", min: 0, max: 1, name: "Recall (Sensitivity)", nameLocation: "middle", nameGap: 24 },
+        yAxis: { type: "value", min: 0, max: 1, name: "Precision (PPV)", nameLocation: "middle", nameGap: 46 },
+        series: [
+          ...entries.map(([nm, v]) => ({
+            name: `${nm} (AP ${v.ap.toFixed(3)})`, type: "line", showSymbol: false,
+            lineStyle: { width: nm.startsWith("CL-LR14") ? 3 : 1.7, color: v.color },
+            itemStyle: { color: v.color },
+            data: v.pr.recall.map((x, i) => [x, v.pr.precision[i]])
+          })),
+          { name: "Baseline Prev.", type: "line", showSymbol: false, lineStyle: { type: "dashed", color: "#94a3b8", width: 1.2 }, data: [[0, d.prevalence],[1, d.prevalence]] }
+        ]
+      });
+      document.getElementById("tbl-delong").innerHTML = makeTable(
+        ["Comparator vs CL-LR14 (0.762)", "Comparator AUC", "ΔAUC (CL-LR14 − Comp)", "95% CI", "Z", "DeLong P"],
+        d.delong_pairs.map(r => [r.comparator, r.comp_auc.toFixed(3), (r.diff >= 0 ? `+${r.diff.toFixed(3)}` : r.diff.toFixed(3)), `${r.ci_lo.toFixed(3)} to ${r.ci_hi.toFixed(3)}`, r.z.toFixed(2), fmtP(r.p)])
+      );
+    }
+
+    async function renderCal() {
+      const d = await loadJson("calibration");
+      const ch = getChart("chart-cal");
+      const isZh = lang === "zh";
+      const entries = Object.entries(d.by_model);
+      ch.setOption({
+        title: { text: isZh ? "2025 验证队列校准曲线（十分位分组；原始锁定 vs 截距重校准*）" : "2025 Validation Reliability Curves (10 Deciles; Raw vs Intercept-Recalibrated*)", left: "center", textStyle: { fontSize: 13 } },
+        tooltip: { trigger: "item", formatter: p => `${p.seriesName}<br/>${isZh ? "预测" : "Pred"}: ${(p.value[0]*100).toFixed(1)}% | ${isZh ? "实测" : "Obs"}: ${(p.value[1]*100).toFixed(1)}%` },
+        legend: { bottom: 4, textStyle: { fontSize: 11 } },
+        grid: { left: 66, right: 24, top: 40, bottom: 76 },
+        xAxis: { type: "value", min: 0, max: 0.9, name: isZh ? "平均预测概率" : "Mean Predicted Probability", nameLocation: "middle", nameGap: 26 },
+        yAxis: { type: "value", min: 0, max: 0.9, name: isZh ? "实测事件比例" : "Observed Event Proportion", nameLocation: "middle", nameGap: 48 },
+        series: [
+          ...entries.map(([nm, v]) => ({
+            name: `${nm} (Brier ${v.brier.toFixed(3)})`, type: "line", symbolSize: 7,
+            lineStyle: { width: nm.startsWith("CL-LR14") ? 2.6 : 1.5, color: v.color },
+            itemStyle: { color: v.color },
+            data: v.bins.map(b => [b.pred, b.obs])
+          })),
+          { name: isZh ? "理想校准线" : "Ideal Calibration", type: "line", showSymbol: false, lineStyle: { type: "dashed", color: "#94a3b8" }, data: [[0,0],[0.9,0.9]] }
+        ]
+      });
+      const v = d.val_summary;
+      document.getElementById("tbl-cal").innerHTML = makeTable(
+        isZh ? ["校准指标（CL-LR14）", "开发队列 (n = 3,067)", "2025 时间验证 (n = 355)", "95% 自助法置信区间（验证）"]
+             : ["Calibration Metric (CL-LR14)", "Development (n = 3,067)", "2025 Temporal Validation (n = 355)", "95% Bootstrap CI (Val)"],
+        [
+          [isZh ? "校准斜率 (Slope)" : "Calibration Slope", d.dev_summary.slope.toFixed(2), v.slope.toFixed(2), `${v.slope_ci[0].toFixed(2)}–${v.slope_ci[1].toFixed(2)}`],
+          [isZh ? "校准截距 (CITL)" : "Calibration-in-the-Large (CITL)", d.dev_summary.citl.toFixed(2), `+${v.citl.toFixed(2)}`, `+${v.citl_ci[0].toFixed(2)} to +${v.citl_ci[1].toFixed(2)}`],
+          [isZh ? "观察/预期比 (O/E)" : "Observed / Expected (O/E)", d.dev_summary.oe.toFixed(2), v.oe.toFixed(2), `${v.oe_ci[0].toFixed(2)}–${v.oe_ci[1].toFixed(2)}`],
+          [isZh ? "Brier 评分（原始 / 空模型）" : "Brier Score (Raw / Null)", `${d.dev_summary.brier.toFixed(3)} / ${d.dev_summary.null_brier.toFixed(3)}`, `${v.brier.toFixed(3)} / ${v.null_brier.toFixed(3)}`, `${v.brier_ci[0].toFixed(3)}–${v.brier_ci[1].toFixed(3)}`],
+          [isZh ? "同队列截距重校准 Brier*" : "Within-Cohort Intercept-Recalibrated Brier*", d.dev_summary.brier_recal.toFixed(3), `<strong>${v.brier_recal.toFixed(3)}</strong>`, isZh ? "仍需独立外部数据集验证" : "Requires independent validation"]
+        ]
+      );
+    }
+
+    async function renderDca() {
+      const d = await loadJson("dca");
+      const isZh = lang === "zh";
+      const chD = getChart("chart-dca");
+      chD.setOption({
+        title: { text: isZh ? "临床决策曲线分析（2025 验证，n = 355）" : "Decision Curve Analysis (2025 Val, n = 355)", left: "center", textStyle: { fontSize: 13 } },
+        tooltip: { trigger: "axis" },
+        legend: { bottom: 2, textStyle: { fontSize: 10 } },
+        grid: { left: 66, right: 20, top: 38, bottom: 84 },
+        xAxis: { type: "category", data: d.thresholds.map(t => t.toFixed(2)), name: isZh ? "决策阈值概率" : "Threshold Probability", nameLocation: "middle", nameGap: 26 },
+        yAxis: { type: "value", min: -0.04, max: 0.36, name: isZh ? "临床净获益 (Net Benefit)" : "Net Benefit", nameLocation: "middle", nameGap: 48 },
+        series: Object.entries(d.by_model).map(([nm, v]) => ({
+          name: nm, type: "line", showSymbol: false,
+          lineStyle: { width: nm.startsWith("CL-LR14") ? 3 : 1.6, type: nm.startsWith("Evaluate") ? "dashed" : "solid", color: v.color },
+          itemStyle: { color: v.color },
+          data: v.nb
+        }))
+      });
+      const st = d.tertile_stratification.strata;
+      const chT = getChart("chart-tertile");
+      chT.setOption({
+        title: { text: isZh ? "锁定三分位风险分层（4.2 倍梯度，P = 2.34×10⁻¹²）" : "Locked Tertile Stratification (4.2× Gradient, P = 2.34e-12)", left: "center", textStyle: { fontSize: 12.5 } },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        legend: { bottom: 4 },
+        grid: { left: 64, right: 20, top: 40, bottom: 68 },
+        xAxis: { type: "category", data: isZh ? ["低危 (<0.142)\nn=126", "中危 (0.142–0.263)\nn=120", "高危 (≥0.263)\nn=109"] : ["Low (<0.142)\nn=126", "Interm. (0.142–0.263)\nn=120", "High (≥0.263)\nn=109"] },
+        yAxis: { type: "value", min: 0, max: 70, name: isZh ? "共病记录率 (%)" : "Comorbidity Rate (%)", nameLocation: "middle", nameGap: 46 },
+        series: [
+          { name: isZh ? "实测记录率 (%)" : "Observed (%)", type: "bar", data: st.map(s => +s.obs_pct.toFixed(1)), itemStyle: { color: "#b91c1c" }, label: { show: true, position: "top", formatter: "{c}%" } },
+          { name: isZh ? "平均预测概率 (%)" : "Mean Predicted (%)", type: "bar", data: st.map(s => +s.pred_pct.toFixed(1)), itemStyle: { color: "#94a3b8" }, label: { show: true, position: "top", formatter: "{c}%" } }
+        ]
+      });
+      const rc = d.reclassification;
+      document.getElementById("tbl-dca").innerHTML = makeTable(
+        isZh ? ["决策阈值 / 重分类指标", "CL-LR14", "Ridge-53", "RF-53", "CoreADHD-4", "全员评估"]
+             : ["Threshold / Reclassification Metric", "CL-LR14", "Ridge-53", "RF-53", "CoreADHD-4", "Evaluate All"],
+        [
+          ...d.key_thresholds.map(r => [isZh ? `阈值 τ = ${r.threshold.toFixed(2)} 净获益` : `Net Benefit at τ = ${r.threshold.toFixed(2)}`, `<strong>${r.cl_lr14.toFixed(3)}</strong>`, r.ridge53.toFixed(3), r.rf53.toFixed(3), r.core4.toFixed(3), r.eval_all.toFixed(3)]),
+          [isZh ? "Pencina cNRI（CL-LR14 vs 对照）" : "Pencina cNRI (CL-LR14 vs Comparator)", isZh ? "参照" : "Ref.", "—", `+${rc.vs_rf53.cNRI.toFixed(3)} (P=0.001)`, `+${rc.vs_core4.cNRI.toFixed(3)} (P=0.001)`, "—"],
+          [isZh ? "Pencina IDI（CL-LR14 vs 对照）" : "Pencina IDI (CL-LR14 vs Comparator)", isZh ? "参照" : "Ref.", "—", `+${rc.vs_rf53.IDI.toFixed(4)} (P=0.001)`, `+${rc.vs_core4.IDI.toFixed(4)} (P=0.001)`, "—"]
+        ]
+      );
+    }
+
+    async function renderShap() {
+      const d = await loadJson("importance");
+      const isZh = lang === "zh";
+      const rows = [...d.shap_global].reverse();
+      const ch = getChart("chart-shap");
+      ch.setOption({
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        grid: { left: 14, right: 48, top: 20, bottom: 48, containLabel: true },
+        xAxis: { type: "value", name: isZh ? "平均绝对 SHAP（概率空间）" : "Mean |SHAP| (Probability Space)", nameLocation: "middle", nameGap: 30, splitNumber: 4 },
+        yAxis: { type: "category", data: rows.map(r => isZh ? r.label_zh : r.label), axisLabel: { fontSize: 11.5 } },
+        series: [{
+          type: "bar",
+          data: rows.map(r => ({ value: r.mean_abs_shap, itemStyle: { color: r.direction === "positive" ? "#b91c1c" : "#2563eb" } })),
+          label: { show: true, position: "right", formatter: p => p.value.toFixed(3), fontSize: 11 }
+        }]
+      });
+    }
+
+    async function renderStab() {
+      const d = await loadJson("importance");
+      const isZh = lang === "zh";
+      const zhMap = Object.fromEntries(d.shap_global.map(r => [r.feature, r.label_zh]));
+      const boot = [...d.bootstrap_stability].slice(0, 18).reverse();
+      const chB = getChart("chart-boot");
+      chB.setOption({
+        title: { text: isZh ? "500 次 Bootstrap-LASSO 稳定性排序（≥80% 锁定）" : "500× Bootstrap-LASSO Inclusion Stability (≥80% Cutoff)", left: "center", textStyle: { fontSize: 12.5 } },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        grid: { left: 12, right: 32, top: 38, bottom: 46, containLabel: true },
+        xAxis: { type: "value", min: 0, max: 105, name: isZh ? "稳定入选频率 (%)" : "Selection Frequency (%)", nameLocation: "middle", nameGap: 28 },
+        yAxis: { type: "category", data: boot.map(b => (isZh && zhMap[b.feature]) ? zhMap[b.feature] : b.label), axisLabel: { fontSize: 10.5 } },
+        series: [{
+          type: "bar",
+          data: boot.map(b => ({ value: b.freq_pct, itemStyle: { color: b.locked ? "#b91c1c" : "#cbd5e1" } })),
+          markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#0f172a" }, data: [{ xAxis: 80 }] }
+        }]
+      });
+      const ks = d.k_sensitivity;
+      const chK = getChart("chart-kcurve");
+      chK.setOption({
+        title: { text: isZh ? "Firth 模型特征数敏感性扫描（k = 6–25）" : "Firth Complexity Sensitivity Sweep (k = 6–25)", left: "center", textStyle: { fontSize: 12.5 } },
+        tooltip: { trigger: "axis" },
+        legend: { bottom: 4, itemGap: 10 },
+        grid: { left: 64, right: 20, top: 38, bottom: 86 },
+        xAxis: { type: "category", data: ks.map(r => `k=${r.k}`), name: isZh ? "纳入特征数量 (k)" : "Number of Predictors", nameLocation: "middle", nameGap: 24 },
+        yAxis: { type: "value", min: 0.68, max: 0.79, name: "AUROC", nameLocation: "middle", nameGap: 46 },
+        series: [
+          { name: isZh ? "2025 验证 AUC" : "2025 Val AUC", type: "line", data: ks.map(r => r.val_auc), lineStyle: { width: 2.8, color: "#b91c1c" }, itemStyle: { color: "#b91c1c" } },
+          { name: isZh ? "开发集表观 AUC" : "Dev Apparent AUC", type: "line", data: ks.map(r => r.dev_auc), lineStyle: { width: 1.8, color: "#2563eb" }, itemStyle: { color: "#2563eb" } },
+          { name: isZh ? "5 折 CV AUC" : "5-Fold CV AUC", type: "line", data: ks.map(r => r.cv5_auc), lineStyle: { width: 1.8, type: "dashed", color: "#64748b" }, itemStyle: { color: "#64748b" } }
+        ]
+      });
+    }
+
+    async function renderNomo() {
+      const d = await loadJson("nomogram");
+      document.getElementById("firth-eq-box").innerHTML = `<strong>Locked Firth Logistic Equation (Intercept = ${d.intercept_raw.toFixed(4)}; Locked Youden τ = ${d.youden_cutoff.toFixed(4)}; Tertiles: ${d.tertiles[0].toFixed(4)} / ${d.tertiles[1].toFixed(4)}):</strong><br><code>P(GrpID or GrpLD | X) = 1 / [1 + exp(−LP)]</code>`;
+      document.getElementById("tbl-nomo").innerHTML = makeTable(
+        ["Predictor", "Domain", "Native β (SE)", "Std β", "OR (95% CI)", "Wald P", "Boot %", "VIF"],
+        d.rows.map(r => [
+          `<strong>${lang === "zh" ? r.label_zh : r.label}</strong>`, r.domain,
+          `${r.beta >= 0 ? "+" : ""}${r.beta.toFixed(4)} (${r.se.toFixed(4)})`,
+          `${r.std_beta >= 0 ? "+" : ""}${r.std_beta.toFixed(3)}`,
+          `${r.or.toFixed(3)} (${r.or_lo.toFixed(3)}–${r.or_hi.toFixed(3)})`,
+          fmtP(r.p_wald), `${r.boot_freq.toFixed(1)}%`, r.vif.toFixed(2)
+        ])
+      );
+    }
+
+    async function renderBench() {
+      const d = await loadJson("benchmark");
+      const famColors = {
+        "Penalized logistic (L1/L2/Enet)": "#b91c1c",
+        "Stepwise / PLS / LDA": "#2563eb",
+        "Tree / gradient boosting": "#d97706",
+        "SVM / Naive Bayes": "#64748b"
+      };
+      const families = Object.keys(famColors);
+      const chP = getChart("chart-pareto");
+      chP.setOption({
+        title: { text: "86 Multi-Complexity ML Pipelines (Top 36 All Linear/Regularized)", left: "center", textStyle: { fontSize: 12.5 } },
+        tooltip: { trigger: "item", formatter: p => `${p.data[2]}<br/>k=${p.data[0]} | Val AUC=${p.data[1].toFixed(4)} | Rank #${p.data[3]}` },
+        legend: { bottom: 2, itemGap: 8, textStyle: { fontSize: 10 } },
+        grid: { left: 64, right: 20, top: 38, bottom: 108 },
+        xAxis: { type: "value", min: 4, max: 56, name: "Predictors (k)", nameLocation: "middle", nameGap: 24 },
+        yAxis: { type: "value", min: 0.62, max: 0.79, name: "2025 Validation AUROC", nameLocation: "middle", nameGap: 46 },
+        series: [
+          ...families.map(fam => ({
+            name: fam, type: "scatter", symbolSize: 8, itemStyle: { color: famColors[fam], opacity: 0.85 },
+            data: d.pipelines.filter(p => p.family === fam).map(p => [p.k, p.val_auc, p.model, p.rank])
+          })),
+          { name: "CL-LR14 (Locked)", type: "scatter", symbol: "diamond", symbolSize: 16, itemStyle: { color: "#b91c1c", borderColor: "#000", borderWidth: 1.5 }, data: [[14, 0.7622, "CL-LR14 (Primary)", 24]] }
+        ]
+      });
+
+      const db = d.dumbbell;
+      const chD = getChart("chart-dumbbell");
+      chD.setOption({
+        title: { text: "Apparent Training vs 2025 Validation AUC (Overfitting Audit)", left: "center", textStyle: { fontSize: 12.5 } },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        legend: { bottom: 4, itemGap: 12 },
+        grid: { left: 155, right: 24, top: 38, bottom: 80 },
+        xAxis: { type: "value", min: 0.65, max: 1.02, name: "AUROC", nameLocation: "middle", nameGap: 24 },
+        yAxis: { type: "category", data: db.map(p => p.model) },
+        series: [
+          { name: "Apparent Train AUC", type: "scatter", symbolSize: 10, itemStyle: { color: "#94a3b8" }, data: db.map(p => p.train_app) },
+          { name: "5-Fold CV AUC", type: "scatter", symbol: "triangle", symbolSize: 9, itemStyle: { color: "#0f766e" }, data: db.map(p => p.cv5) },
+          { name: "2025 Validation AUC", type: "scatter", symbolSize: 11, itemStyle: { color: "#b91c1c" }, data: db.map(p => p.val_auc) }
+        ]
+      });
+
+      document.getElementById("tbl-subtypes").innerHTML = makeTable(
+        ["Clinical Subtype / Sensitivity Analysis", "n", "Events", "CL-LR14 AUC (95% CI)", "CoreADHD-4", "ΔAUC", "DeLong P"],
+        d.subtypes.map(s => [`<strong>${s.analysis}</strong>`, s.n, s.events, `${s.cl14_auc.toFixed(3)} (${s.ci})`, s.core4_auc.toFixed(3), `+${s.d_auc.toFixed(3)}`, fmtP(s.p)])
+      );
+    }
+
+    async function renderBio() {
+      const d = await loadJson("biomarkers");
+      const isZh = lang === "zh";
+      document.getElementById("bio-specimen-note").textContent = isZh ? d.specimen_zh : d.specimen_en;
+      const assoc = [...d.associations].reverse();
+      const chF = getChart("chart-pb-forest");
+      chF.setOption({
+        title: { text: isZh ? "静脉全血微量元素：每 SD 调整比值比 (N = 1,165)" : "Venous Whole-Blood Trace Elements: Adjusted OR per SD (N = 1,165)", left: "center", textStyle: { fontSize: 12.5 } },
+        tooltip: { trigger: "item", formatter: p => { const a = assoc[p.dataIndex]; return `${isZh ? a.label_zh : a.label_en} (${a.unit})<br/>aOR/SD: ${a.or_sd} (${a.lo_sd}–${a.hi_sd}), P=${a.p_sd}<br/>Q4 vs Q1: ${a.or_q4} (${a.lo_q4}–${a.hi_q4}), P=${a.p_q4}`; } },
+        grid: { left: 14, right: 32, top: 38, bottom: 52, containLabel: true },
+        xAxis: { type: "value", min: 0.40, max: 1.80, name: isZh ? "每 SD 调整比值比 (aOR)" : "Adjusted Odds Ratio per SD", nameLocation: "middle", nameGap: 28 },
+        yAxis: { type: "category", data: assoc.map(a => `${isZh ? a.label_zh : a.label_en} (${a.unit})`) },
+        series: [{
+          type: "scatter", symbolSize: 11,
+          data: assoc.map(a => ({
+            value: a.or_sd,
+            itemStyle: { color: a.p_sd < 0.05 ? "#b91c1c" : "#64748b" },
+            label: { show: true, position: a.or_sd < 1.0 ? "left" : "right", distance: 6, formatter: `${a.or_sd.toFixed(2)} (${a.lo_sd.toFixed(2)}–${a.hi_sd.toFixed(2)})`, fontSize: 10.5 }
+          })),
+          markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#0f172a" }, data: [{ xAxis: 1.0 }] }
+        }]
+      });
+      renderRcsChart(d, currentRcs);
+      document.querySelectorAll("#rcs-switcher button").forEach(btn => {
+        btn.onclick = () => {
+          currentRcs = btn.dataset.rcs;
+          document.querySelectorAll("#rcs-switcher button").forEach(b => { b.className = b.dataset.rcs === currentRcs ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm"; });
+          renderRcsChart(d, currentRcs);
+        };
+      });
+      document.getElementById("tbl-bio-inc").innerHTML = makeTable(
+        isZh ? ["子队列（重拟合设计）", "模型设定", "AUC (95% CI)", "ΔAUC（对比匹配 CL-LR14）", "DeLong P"]
+             : ["Subcohort (Refit Design)", "Model", "AUC (95% CI)", "ΔAUC vs Matched CL-LR14", "DeLong P"],
+        d.incremental.map(r => [r.subcohort, `<strong>${r.model}</strong>`, `${r.auc.toFixed(3)} (${r.ci_lo.toFixed(3)}–${r.ci_hi.toFixed(3)})`, r.p === null ? (isZh ? "参照" : "Ref.") : r.d_auc.toFixed(3), fmtP(r.p)])
+      );
+      document.getElementById("tbl-bio-med").innerHTML = makeTable(
+        isZh ? ["暴露指标", "中介功能维度", "路径 a (P)", "路径 b (P)", "间接效应 a×b (95% CI)", "名义 P", "BH-FDR q", "中介比例"]
+             : ["Exposure", "Mediator", "Path a (P)", "Path b (P)", "Indirect a×b (95% CI)", "Nominal P", "BH-FDR q", "PM (%)"],
+        d.mediation.map(m => [
+          m.exposure, m.mediator, `${m.a.toFixed(3)} (${m.p_a.toFixed(3)})`, `${m.b.toFixed(3)} (${fmtP(m.p_b)})`,
+          `${m.indirect >= 0 ? "+" : ""}${m.indirect.toFixed(4)} (${m.ind_lo.toFixed(4)} to ${m.ind_hi.toFixed(4)})`,
+          m.p_ind < 0.05 ? `<strong>${m.p_ind.toFixed(3)}</strong>` : m.p_ind.toFixed(3),
+          m.fdr_q.toFixed(3), `${m.pm_pct.toFixed(1)}%`
+        ])
+      );
+    }
+
+    function renderRcsChart(d, key) {
+      const r = d.rcs[key];
+      const isZh = lang === "zh";
+      const ch = getChart("chart-pb-rcs");
+      const dec = key === "Pb/Fe" ? 2 : 1;
+      const lblKey = isZh ? (key === "Lead" ? "全血铅 Pb" : key === "Pb/Zn" ? "铅锌比 Pb/Zn" : "铅铁比 Pb/Fe") : key;
+      ch.setOption({
+        title: { text: `${isZh ? "Harrell 四节点 RCS" : "Harrell 4-Knot RCS"}: ${lblKey} (${r.unit}) · P_overall=${r.p_overall.toFixed(3)}, P_nonlin=${r.p_nonlin.toFixed(3)}`, left: "center", textStyle: { fontSize: 12 } },
+        tooltip: { trigger: "axis" },
+        legend: { bottom: 4, itemGap: 10, textStyle: { fontSize: 10.5 } },
+        grid: { left: 62, right: 20, top: 38, bottom: 84 },
+        xAxis: { type: "category", data: r.x.map(v => v.toFixed(dec)), name: `${lblKey} (${r.unit}) · ${isZh ? "中位参照" : "Ref"} = ${r.ref}`, nameLocation: "middle", nameGap: 26 },
+        yAxis: { type: "value", min: 0.2, max: 2.8, name: isZh ? "调整比值比 (aOR)" : "Adjusted Odds Ratio", nameLocation: "middle", nameGap: 44 },
+        series: [
+          { name: isZh ? "调整 OR" : "Adjusted OR", type: "line", showSymbol: false, lineStyle: { width: 2.8, color: "#b91c1c" }, itemStyle: { color: "#b91c1c" }, data: r.or },
+          { name: isZh ? "95% CI 上限" : "95% CI Upper", type: "line", showSymbol: false, lineStyle: { width: 1.2, type: "dashed", color: "#94a3b8" }, itemStyle: { color: "#94a3b8" }, data: r.hi },
+          { name: isZh ? "95% CI 下限" : "95% CI Lower", type: "line", showSymbol: false, lineStyle: { width: 1.2, type: "dashed", color: "#94a3b8" }, itemStyle: { color: "#94a3b8" }, data: r.lo },
+          { name: "OR = 1.0", type: "line", showSymbol: false, lineStyle: { width: 1, type: "dotted", color: "#0f172a" }, data: r.x.map(() => 1.0) }
+        ]
+      });
+    }
+
+    async function renderFigures() {
+      const d = await loadJson("figures_manifest");
+      const grid = document.getElementById("eval-fig-grid");
+      grid.innerHTML = d.figures.map((f, i) => `
+        <div class="fig-card" data-idx="${i}">
+          <img src="../static/figures/${f.file}?v=20261231" alt="${lang === "zh" ? f.title_zh : f.title_en}" loading="lazy">
+          <div class="fig-meta">
+            <div class="fig-num">${f.num}</div>
+            <div class="fig-title">${lang === "zh" ? f.title_zh : f.title_en}</div>
+            <p style="font-size:12px;color:#475569;margin-top:6px;">${lang === "zh" ? f.caption_zh : f.caption_en}</p>
+          </div>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".fig-card").forEach(el => {
+        el.onclick = () => {
+          const f = d.figures[Number(el.dataset.idx)];
+          document.getElementById("lb-title").textContent = `${f.num} · ${lang === "zh" ? f.title_zh : f.title_en}`;
+          document.getElementById("lb-img").src = `../static/figures/${f.file}?v=20261231`;
+          document.getElementById("lb-cap").textContent = lang === "zh" ? f.caption_zh : f.caption_en;
+          document.getElementById("lightbox").classList.add("open");
+        };
+      });
+    }
+
+    const renderers = { models: renderModels, roc: renderRoc, cal: renderCal, dca: renderDca, shap: renderShap, stab: renderStab, nomo: renderNomo, bench: renderBench, bio: renderBio, figures: renderFigures };
+
+    async function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".wb-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".wb-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tab}`));
+      if (renderers[tab]) await renderers[tab]();
+      setTimeout(() => Object.values(charts).forEach(c => c && c.resize()), 60);
+    }
+
+    function applyLang(l) {
+      lang = l;
+      localStorage.setItem("adhd_id_lang", l);
+      document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      const dict = I18N[l];
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+      switchTab(currentTab);
+    }
+
+    document.querySelectorAll(".wb-tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.getElementById("nav-toggle").addEventListener("click", () => document.getElementById("site-nav").classList.toggle("open"));
+    document.getElementById("lb-close").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+    document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.target.classList.remove("open"); });
+    window.addEventListener("resize", () => Object.values(charts).forEach(c => c && c.resize()));
+
+    const initTab = new URLSearchParams(location.search).get("tab") || "models";
+    applyLang(lang);
+    if (initTab !== "models" && renderers[initTab]) switchTab(initTab);
+  </script>
+</body>
+</html>

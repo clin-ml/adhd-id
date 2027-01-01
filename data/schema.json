@@ -1,0 +1,191 @@
+{
+  "features": [
+    {
+      "name": "brief_org_mat",
+      "type": "numeric",
+      "min": 6.0,
+      "max": 18.0,
+      "median": 14.0,
+      "mean": 13.614,
+      "step": 1,
+      "in_primary": true,
+      "description": "Conditional contrast vs cognitive load (−0.0875/pt)"
+    },
+    {
+      "name": "psi_dysfunct_inter",
+      "type": "numeric",
+      "min": 12.0,
+      "max": 55.0,
+      "median": 27.0,
+      "mean": 27.2077,
+      "step": 1,
+      "in_primary": true,
+      "description": "Caregiver–child dysfunctional interaction (+0.0255/pt)"
+    },
+    {
+      "name": "snap_t_inatt",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 27.0,
+      "median": 17.0,
+      "mean": 16.7962,
+      "step": 1,
+      "in_primary": true,
+      "description": "Classroom sustained-attention deficit (+0.0460/pt)"
+    },
+    {
+      "name": "srs_cognition",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 29.0,
+      "median": 13.0,
+      "mean": 13.5416,
+      "step": 1,
+      "in_primary": true,
+      "description": "Higher = greater social-cognitive deficit (+0.0724/pt)"
+    },
+    {
+      "name": "apsd_impulsivity",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 10.0,
+      "median": 5.0,
+      "mean": 4.8947,
+      "step": 1,
+      "in_primary": true,
+      "description": "Externalizing impulsivity conditional contrast (−0.1190/pt)"
+    },
+    {
+      "name": "conners_t_inatt_passive",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 1.5,
+      "mean": 1.5209,
+      "step": 0.1,
+      "in_primary": true,
+      "description": "Classroom passivity & slow task engagement (+0.3278/pt)"
+    },
+    {
+      "name": "weiss_school",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 0.7,
+      "mean": 0.7841,
+      "step": 0.01,
+      "in_primary": true,
+      "description": "Parent-rated school/learning impairment (+0.3255/pt)"
+    },
+    {
+      "name": "srs_communication",
+      "type": "numeric",
+      "min": 1.0,
+      "max": 51.0,
+      "median": 18.0,
+      "mean": 18.774,
+      "step": 1,
+      "in_primary": true,
+      "description": "Higher = greater social-communication impairment (+0.0274/pt)"
+    },
+    {
+      "name": "qcd_evening",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 12.0,
+      "median": 7.0,
+      "mean": 7.0378,
+      "step": 1,
+      "in_primary": true,
+      "description": "Higher = better evening daily routine (−0.0519/pt)"
+    },
+    {
+      "name": "srs_awareness",
+      "type": "numeric",
+      "min": 1.0,
+      "max": 19.0,
+      "median": 10.0,
+      "mean": 9.7225,
+      "step": 1,
+      "in_primary": true,
+      "description": "Conditional contrast within SRS domain (−0.0707/pt)"
+    },
+    {
+      "name": "conners_p_hyper_idx",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 30.0,
+      "median": 12.0,
+      "mean": 12.371,
+      "step": 0.1,
+      "in_primary": true,
+      "description": "Overt hyperactivity conditional contrast (−0.0615/pt; also in CoreADHD-4)"
+    },
+    {
+      "name": "conners_p_learning",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 12.0,
+      "median": 6.0,
+      "mean": 6.1037,
+      "step": 0.1,
+      "in_primary": true,
+      "description": "Parent-rated academic learning difficulties (+0.0974/pt)"
+    },
+    {
+      "name": "sdq_peer",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 10.0,
+      "median": 3.0,
+      "mean": 3.1598,
+      "step": 1,
+      "in_primary": true,
+      "description": "Higher = greater peer difficulties (+0.0637/pt)"
+    },
+    {
+      "name": "conners_t_hyper",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 1.14,
+      "mean": 1.2363,
+      "step": 0.1,
+      "in_primary": true,
+      "description": "Classroom overt hyperactivity conditional contrast (−0.3178/pt)"
+    },
+    {
+      "name": "snap_p_inatt",
+      "type": "numeric",
+      "min": 1.0,
+      "max": 27.0,
+      "median": 15.0,
+      "mean": 15.4297,
+      "step": 1,
+      "in_primary": false,
+      "description": "Used only when comparing against CoreADHD-4 (not in CL-LR14)"
+    },
+    {
+      "name": "snap_p_hyper",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 27.0,
+      "median": 11.0,
+      "mean": 11.329,
+      "step": 1,
+      "in_primary": false,
+      "description": "Used only when comparing against CoreADHD-4 (not in CL-LR14)"
+    },
+    {
+      "name": "conners_p_hyper_imp",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 12.0,
+      "median": 5.0,
+      "mean": 5.1933,
+      "step": 0.1,
+      "in_primary": false,
+      "description": "Used only when comparing against CoreADHD-4 (not in CL-LR14)"
+    }
+  ]
+}

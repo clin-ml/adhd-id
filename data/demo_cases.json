@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "id": "low_risk",
+      "title_en": "Synthetic Profile A: Low Risk (Uncomplicated Hyperactive ADHD)",
+      "title_zh": "合成示例 A：低危表型（单纯外显多动为主型 ADHD）",
+      "summary_en": "Preserved social cognition and teacher-rated attention alongside prominent overt hyperactivity and intact evening routine; low priority for urgent cognitive testing.",
+      "summary_zh": "社会认知与课堂注意表现尚可，主要表现为外显多动与冲动、晚间日常功能良好；属低危分层。",
+      "expected_cl14_prob": 0.031,
+      "inputs": {
+        "brief_org_mat": 16,
+        "psi_dysfunct_inter": 24,
+        "snap_t_inatt": 11,
+        "srs_cognition": 10,
+        "apsd_impulsivity": 6,
+        "conners_t_inatt_passive": 1.1,
+        "weiss_school": 0.6,
+        "srs_communication": 13,
+        "qcd_evening": 8,
+        "srs_awareness": 10,
+        "conners_p_hyper_idx": 15.0,
+        "conners_p_learning": 4.0,
+        "sdq_peer": 2,
+        "conners_t_hyper": 1.9,
+        "snap_p_inatt": 13,
+        "snap_p_hyper": 17,
+        "conners_p_hyper_imp": 8.0
+      }
+    },
+    {
+      "id": "intermediate_risk",
+      "title_en": "Synthetic Profile B: Intermediate Risk (Borderline Academic & Attention Load)",
+      "title_zh": "合成示例 B：中危表型（轻中度学业与课堂注意负荷）",
+      "summary_en": "Mildly elevated social-cognitive difficulty and classroom inattention near cohort medians; merits longitudinal academic monitoring and targeted teacher feedback.",
+      "summary_zh": "社会认知与课堂注意缺陷轻度升高、接近队列中位水平；提示中危风险，建议随访学业表现与教师反馈。",
+      "expected_cl14_prob": 0.2115,
+      "inputs": {
+        "brief_org_mat": 14,
+        "psi_dysfunct_inter": 29,
+        "snap_t_inatt": 14,
+        "srs_cognition": 14,
+        "apsd_impulsivity": 4,
+        "conners_t_inatt_passive": 1.6,
+        "weiss_school": 0.85,
+        "srs_communication": 18,
+        "qcd_evening": 6,
+        "srs_awareness": 9,
+        "conners_p_hyper_idx": 12.0,
+        "conners_p_learning": 6.0,
+        "sdq_peer": 3,
+        "conners_t_hyper": 1.4,
+        "snap_p_inatt": 16,
+        "snap_p_hyper": 12,
+        "conners_p_hyper_imp": 5.0
+      }
+    },
+    {
+      "id": "high_risk",
+      "title_en": "Synthetic Profile C: High Risk (Marked Social-Cognitive & Classroom Inattention Profile)",
+      "title_zh": "合成示例 C：高危表型（显著社会认知受损与课堂注意-学业负荷）",
+      "summary_en": "Elevated SRS social cognition/communication deficits, severe teacher-rated inattention–passivity, academic impairment, and parenting stress despite lower overt hyperactivity; high priority for formal WISC/academic evaluation.",
+      "summary_zh": "显著社会认知与沟通受损、教师评定持续性注意缺陷与学业受损突出、亲子互动压力高，但外显多动并不突出；属高危分层，应优先安排规范智力与学业评估。",
+      "expected_cl14_prob": 0.7668,
+      "inputs": {
+        "brief_org_mat": 12,
+        "psi_dysfunct_inter": 35,
+        "snap_t_inatt": 20,
+        "srs_cognition": 19,
+        "apsd_impulsivity": 3,
+        "conners_t_inatt_passive": 2.2,
+        "weiss_school": 1.4,
+        "srs_communication": 25,
+        "qcd_evening": 5,
+        "srs_awareness": 8,
+        "conners_p_hyper_idx": 9.0,
+        "conners_p_learning": 9.0,
+        "sdq_peer": 5,
+        "conners_t_hyper": 1.0,
+        "snap_p_inatt": 18,
+        "snap_p_hyper": 7,
+        "conners_p_hyper_imp": 3.0
+      }
+    }
+  ]
+}

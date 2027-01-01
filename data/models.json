@@ -1,0 +1,82 @@
+{
+  "primary": "CL-LR14 (Primary Firth)",
+  "models": [
+    {
+      "model": "CL-LR14 (Primary Firth)",
+      "k": 14,
+      "dev_auc": 0.7311,
+      "val_auc": 0.7622,
+      "ci_lo": 0.7099,
+      "ci_hi": 0.8145,
+      "ap": 0.667,
+      "d_auc": 0.0,
+      "delong_p": null
+    },
+    {
+      "model": "Ridge-53 (Full 53-var L2)",
+      "k": 53,
+      "dev_auc": 0.7505,
+      "val_auc": 0.7733,
+      "ci_lo": 0.7219,
+      "ci_hi": 0.8246,
+      "ap": 0.6591,
+      "d_auc": 0.011,
+      "delong_p": 0.34232
+    },
+    {
+      "model": "Reduced-Overlap CL-LR12",
+      "k": 12,
+      "dev_auc": 0.7239,
+      "val_auc": 0.7442,
+      "ci_lo": 0.6902,
+      "ci_hi": 0.7981,
+      "ap": 0.6491,
+      "d_auc": -0.018,
+      "delong_p": 0.01446
+    },
+    {
+      "model": "Parent-Only CL-LR11",
+      "k": 11,
+      "dev_auc": 0.7139,
+      "val_auc": 0.7445,
+      "ci_lo": 0.691,
+      "ci_hi": 0.798,
+      "ap": 0.6221,
+      "d_auc": -0.0178,
+      "delong_p": 0.18034
+    },
+    {
+      "model": "RF-53 (Random Forest, OOB)",
+      "k": 53,
+      "dev_auc": 0.701,
+      "val_auc": 0.727,
+      "ci_lo": 0.6705,
+      "ci_hi": 0.7835,
+      "ap": 0.5968,
+      "d_auc": -0.0352,
+      "delong_p": 0.08088
+    },
+    {
+      "model": "Conners-P Learning Alone",
+      "k": 1,
+      "dev_auc": 0.5779,
+      "val_auc": 0.6054,
+      "ci_lo": 0.5424,
+      "ci_hi": 0.6685,
+      "ap": 0.446,
+      "d_auc": -0.1568,
+      "delong_p": 0.0001
+    },
+    {
+      "model": "CoreADHD-4 (Parent Core ADHD)",
+      "k": 4,
+      "dev_auc": 0.5735,
+      "val_auc": 0.6355,
+      "ci_lo": 0.5755,
+      "ci_hi": 0.6956,
+      "ap": 0.4592,
+      "d_auc": -0.1267,
+      "delong_p": 0.00023
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "features": [
+    {
+      "name": "conners_p_hyper_idx",
+      "rank": 1,
+      "importance": 0.0421
+    },
+    {
+      "name": "srs_cognition",
+      "rank": 2,
+      "importance": 0.0387
+    },
+    {
+      "name": "snap_t_inatt",
+      "rank": 3,
+      "importance": 0.0339
+    },
+    {
+      "name": "brief_org_mat",
+      "rank": 4,
+      "importance": 0.0331
+    },
+    {
+      "name": "conners_t_hyper",
+      "rank": 5,
+      "importance": 0.0306
+    },
+    {
+      "name": "srs_communication",
+      "rank": 6,
+      "importance": 0.0292
+    },
+    {
+      "name": "apsd_impulsivity",
+      "rank": 7,
+      "importance": 0.0288
+    },
+    {
+      "name": "conners_t_inatt_passive",
+      "rank": 8,
+      "importance": 0.0287
+    }
+  ]
+}

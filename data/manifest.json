@@ -1,0 +1,127 @@
+{
+  "version": "1.0-v8-bmj",
+  "created_at": "2026-12-31",
+  "contact_email": "chenjiyu1994@hotmail.com",
+  "portal_url": "https://clin-ml.github.io/adhd-id/",
+  "study": {
+    "title_en": "Risk stratification for recorded intellectual developmental delay/disability or specific learning disorder in school-age children with ADHD: development and temporal validation in a single-center retrospective cohort, with exploratory blood lead analyses",
+    "title_zh": "学龄期注意缺陷多动障碍儿童共病智力及学习发育障碍的多信息源风险分层模型构建、时间验证及血铅探索性关联研究",
+    "institution_en": "Departments of Child Psychiatry and Child Health Care, Kunming Children's Hospital (Children's Hospital Affiliated to Kunming Medical University), Yunnan, China",
+    "institution_zh": "昆明医科大学附属儿童医院（昆明市儿童医院）儿童精神科 / 儿童保健科",
+    "cohort_period": "2021-07-07 to 2024-12-30 (development); 2025-01-01 to 2025-03-28 (temporal validation)",
+    "total_screened": 34706,
+    "confirmed_adhd": 7044,
+    "total_n": 3422,
+    "total_events": 819,
+    "train_n": 3067,
+    "train_events": 697,
+    "test_n": 355,
+    "test_events": 122,
+    "test_grpid_definite": 104,
+    "test_grpld_total": 24,
+    "test_dual_overlap": 6,
+    "trace_n": 1165,
+    "trace_events": 175
+  },
+  "primary_model": "cl_lr14",
+  "default_threshold": 0.2328,
+  "tertiles": [
+    0.1416,
+    0.2625
+  ],
+  "calibration_drift": {
+    "val_slope": 1.2541,
+    "val_slope_ci": [
+      0.9471,
+      1.6128
+    ],
+    "val_citl": 0.7158,
+    "val_citl_ci": [
+      0.4733,
+      0.9452
+    ],
+    "val_oe": 1.5661,
+    "val_oe_ci": [
+      1.3583,
+      1.7729
+    ],
+    "val_brier": 0.1996,
+    "val_brier_ci": [
+      0.1725,
+      0.2266
+    ],
+    "val_brier_null": 0.2256,
+    "val_brier_recal": 0.1809
+  },
+  "models": [
+    "cl_lr14",
+    "cl_lr12_reduced",
+    "cl_lr11_parent",
+    "core_adhd4"
+  ],
+  "threshold_presets": [
+    {
+      "id": "low_tertile",
+      "label_en": "High-Sensitivity Low Tertile (τ = 0.1416)",
+      "label_zh": "高敏感低危三分位界值 (τ = 0.1416)",
+      "threshold": 0.1416,
+      "note_en": "Locked development low/intermediate tertile boundary; low-risk stratum (<0.1416) had 14.3% (18/126) recorded comorbidity.",
+      "note_zh": "开发集锁定低/中危三分位界值；低于 0.1416 的低危组验证集实测共病记录率为 14.3%（18/126）。",
+      "test_metrics": {
+        "tp": 104,
+        "tn": 108,
+        "fp": 125,
+        "fn": 18,
+        "flagged_n": 229,
+        "flagged_pct": 64.5,
+        "sensitivity": 0.8525,
+        "specificity": 0.4635,
+        "ppv": 0.4541,
+        "npv": 0.8571,
+        "accuracy": 0.5972
+      }
+    },
+    {
+      "id": "youden",
+      "label_en": "Primary Locked Youden (τ = 0.2328)",
+      "label_zh": "主推荐锁定 Youden 阈值 (τ = 0.2328)",
+      "threshold": 0.2328,
+      "note_en": "Development Youden cutoff; validation Sens 64.8%, Spec 75.1%, PPV 57.7%, NPV 80.3% (79/122 detected; +14 TPs & 22 fewer FPs vs CoreADHD-4).",
+      "note_zh": "开发集锁定 Youden 主阈值；验证集灵敏度 64.8%、特异度 75.1%、PPV 57.7%、NPV 80.3%（较 CoreADHD-4 净增 14 例真阳性并减少 22 例假阳性）。",
+      "test_metrics": {
+        "tp": 79,
+        "tn": 175,
+        "fp": 58,
+        "fn": 43,
+        "flagged_n": 137,
+        "flagged_pct": 38.6,
+        "sensitivity": 0.6475,
+        "specificity": 0.7511,
+        "ppv": 0.5766,
+        "npv": 0.8028,
+        "accuracy": 0.7155
+      }
+    },
+    {
+      "id": "high_tertile",
+      "label_en": "High-Risk Enrichment Tertile (τ = 0.2625)",
+      "label_zh": "高危优先转诊三分位界值 (τ = 0.2625)",
+      "threshold": 0.2625,
+      "note_en": "Locked development high-risk tertile boundary; high-risk stratum (≥0.2625) enriched recorded comorbidity to 59.6% (65/109, 4.2× gradient).",
+      "note_zh": "开发集锁定高危三分位界值；≥0.2625 高危组验证集实测共病记录率达 59.6%（65/109，4.2 倍风险梯度）。",
+      "test_metrics": {
+        "tp": 65,
+        "tn": 189,
+        "fp": 44,
+        "fn": 57,
+        "flagged_n": 109,
+        "flagged_pct": 30.7,
+        "sensitivity": 0.5328,
+        "specificity": 0.8112,
+        "ppv": 0.5963,
+        "npv": 0.7683,
+        "accuracy": 0.7155
+      }
+    }
+  ]
+}

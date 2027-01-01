@@ -1,0 +1,69 @@
+{
+  "total_screened": 34706,
+  "confirmed_adhd": 7044,
+  "confirmed_grpid_all": 1158,
+  "confirmed_grpid_or_ld_all": 1426,
+  "intake_frame_n": 3564,
+  "excluded_partial_n": 142,
+  "n_modeling": 3422,
+  "n_pos": 819,
+  "prevalence_pct": 23.9,
+  "grpid_total": 693,
+  "grpid_definite_n": 604,
+  "grpid_definite_pct": 87.2,
+  "grpid_provisional_dev_only": 89,
+  "grpld_total": 185,
+  "dual_overlap_total": 59,
+  "median_age_y": 8.1,
+  "iqr_age_y": [
+    7.2,
+    9.4
+  ],
+  "male_pct": 82.6,
+  "train": {
+    "period": "2021-07-07 to 2024-12-30",
+    "n": 3067,
+    "events": 697,
+    "prev_pct": 22.7,
+    "grpid": 589,
+    "grpld": 161
+  },
+  "val": {
+    "period": "2025-01-01 to 2025-03-28",
+    "n": 355,
+    "events": 122,
+    "prev_pct": 34.4,
+    "grpid_definite": 104,
+    "grpld": 24,
+    "dual_overlap": 6
+  },
+  "alt_midyear_val": {
+    "period": "2024H2–2025H1",
+    "n": 1154,
+    "events": 325,
+    "auc_cl14": 0.715,
+    "auc_core4": 0.59,
+    "p": "<0.001"
+  },
+  "timing_sensitivity": {
+    "excluded_n": 145,
+    "dev_n": 2930,
+    "val_n": 347,
+    "val_events": 116,
+    "auc_cl14": 0.752
+  },
+  "riley_sample_size": {
+    "k14_min_n": "1,038–1,206",
+    "k14_epp": 49.8,
+    "k53_min_n": "3,930–4,566",
+    "k53_epp": 13.2
+  },
+  "trace_cohort": {
+    "period": "2020–2023 (venous whole blood)",
+    "n": 1165,
+    "events": 175,
+    "grpid": 162,
+    "pb_median_ug_l": 30.9,
+    "pb_sd_ug_l": 12.36
+  }
+}
